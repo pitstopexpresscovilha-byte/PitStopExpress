@@ -53,96 +53,294 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (COMPACTA)                                -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (GLASSMORPHISM)                           -->
     <!-- ===================================================================== -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-pit-bg/90 backdrop-blur-md border-b border-pit-border">
+    <header class="fixed top-0 inset-x-0 z-50 bg-pit-bg/85 backdrop-blur-md border-b border-pit-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <a href="#inicio" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pit-amber to-amber-600 flex items-center justify-center shadow-lg shadow-pit-amber/20 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-bolt-lightning text-pit-bg text-base"></i>
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logótipo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-pit-amber to-amber-600 flex items-center justify-center shadow-lg shadow-pit-amber/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt-lightning text-pit-bg text-xl"></i>
                     </div>
                     <div>
-                        <span class="font-extrabold text-lg tracking-tight text-white">
+                        <span class="font-extrabold text-xl tracking-tight text-white">
                             PITSTOP<span class="text-pit-amber">EXPRESS</span>
                         </span>
-                        <span class="hidden sm:inline-block ml-2 text-[10px] font-semibold text-pit-muted uppercase tracking-wider">
-                            24/7 Móvel
+                        <span class="block text-[11px] font-medium text-pit-muted tracking-wider uppercase">
+                            Assistência Móvel 24/7
                         </span>
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-pit-muted">
-                    <a href="#inicio" class="hover:text-white transition-colors">Início</a>
-                    <a href="#precos" class="hover:text-white transition-colors">Preços</a>
-                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
-                    <a href="#institucional" onclick="selectInstitutionalTab('mission')" class="hover:text-white transition-colors">Missão & Visão</a>
+                <!-- Links Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-pit-muted">
+                    <a href="#inicio" class="nav-link hover:text-white transition-colors">Início</a>
+                    <a href="#missao" class="nav-link hover:text-white transition-colors">Missão</a>
+                    <a href="#visao" class="nav-link hover:text-white transition-colors">Visão</a>
+                    <a href="#precos" class="nav-link hover:text-white transition-colors">Tabela de Preços</a>
+                    <a href="#contacto" class="nav-link hover:text-white transition-colors">Contacto</a>
                 </nav>
 
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-xs font-semibold text-pit-muted hover:text-white transition-all">
+                <!-- Botões de Ação Desktop -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-xs font-semibold text-pit-muted hover:text-white transition-all">
                         <i class="fa-solid fa-sliders text-pit-amber"></i>
-                        <span class="hidden sm:inline">Admin</span>
+                        <span>Painel Admin</span>
                         <span id="nav-orders-badge" class="hidden px-1.5 py-0.5 rounded-full bg-pit-amber text-pit-bg text-[10px] font-extrabold">0</span>
                     </button>
-                    <a href="#precos" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-bold text-xs shadow-lg shadow-pit-emerald/20 transition-all">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Orçamento</span>
+                    <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-bold text-sm shadow-lg shadow-pit-amber/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Pedir Socorro</span>
                     </a>
                 </div>
+
+                <!-- Botões Mobile -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button type="button" onclick="openAdminPortal()" aria-label="Painel Admin" class="relative p-2.5 rounded-xl bg-pit-surface border border-pit-border text-pit-amber hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span id="mobile-orders-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-pit-amber"></span>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="p-2.5 rounded-xl bg-pit-surface border border-pit-border text-pit-text hover:text-pit-amber transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-pit-surface border-b border-pit-border px-4 pt-3 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Início</a>
+            <a href="#missao" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Missão</a>
+            <a href="#visao" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Visão</a>
+            <a href="#precos" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Tabela de Preços</a>
+            <a href="#contacto" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Contacto</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="#contacto" class="mobile-nav-item w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-pit-amber text-pit-bg font-bold text-base">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Pedir Socorro Agora</span>
+                </a>
+                <button type="button" onclick="openAdminPortal()" class="mobile-nav-item w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-pit-bg border border-pit-border text-pit-muted hover:text-white font-semibold text-sm">
+                    <i class="fa-solid fa-lock text-pit-amber"></i>
+                    <span>Área Reservada / Painel Admin</span>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 1. HERO CURTO COM BOTÃO WHATSAPP GIGANTE PARA ORÇAMENTO / PREÇOS      -->
+    <!-- SECÇÃO 1: INÍCIO (HERO + SERVIÇOS AUTOMOTIVOS + ATUAÇÃO GEOGRÁFICA)   -->
     <!-- ===================================================================== -->
-    <section id="inicio" class="relative pt-24 pb-10 lg:pt-28 lg:pb-12 overflow-hidden">
-        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[680px] h-[240px] bg-pit-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Luz ambiente subtil -->
+        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[700px] h-[340px] bg-pit-amber/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pit-surface border border-pit-border text-xs font-semibold text-pit-amber">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Proposta de Valor -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pit-surface border border-pit-border text-xs font-semibold text-pit-amber">
                         <span class="w-2 h-2 rounded-full bg-pit-emerald animate-pulse"></span>
-                        <span>Urgências 24/7 • Chegada Média <span id="hero-arrival-display">30min a 50 min</span></span>
+                        <span>Assistência de Emergência 24/7 • Chegada Média <span id="hero-arrival-display">30 min</span></span>
                     </div>
 
-                    <h1 class="font-extrabold text-3xl sm:text-5xl text-white leading-[1.1] tracking-tight">
+                    <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight">
                         Assistência Automóvel <span class="text-pit-amber">Rápida Onde Estiver.</span>
                     </h1>
 
-                    <p class="text-sm sm:text-base text-pit-muted max-w-2xl">
-                        Atendimento móvel na <strong class="text-white">Covilhã</strong> (deslocação incluída), <strong class="text-white">Guarda</strong>, <strong class="text-white">Castelo Branco</strong> e <strong class="text-pit-amber">Outras localidades</strong>.
+                    <p class="text-base sm:text-lg text-pit-muted max-w-2xl leading-relaxed">
+                        Manutenção expresso e socorro mecânico diretamente no local da avaria, em casa ou no trabalho. Cobertura principal na <strong class="text-white">Covilhã</strong>, com atuação regular na <strong class="text-white">Guarda</strong>, <strong class="text-white">Castelo Branco</strong> e <strong class="text-pit-amber">Outras localidades</strong>.
                     </p>
 
-                    <!-- CTA Gigante do WhatsApp direcionando para as tabelas de preço -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-                        <a href="#precos" onclick="focusSimulatorAfterJump()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-3.5 px-7 py-4 sm:py-5 rounded-2xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-extrabold text-lg sm:text-xl shadow-2xl shadow-pit-emerald/30 transition-all hover:-translate-y-0.5 active:scale-[0.99]">
-                            <i class="fa-brands fa-whatsapp text-3xl shrink-0"></i>
-                            <div class="text-left leading-tight">
-                                <span class="block">Pedir Orçamento</span>
-                                <span class="block text-[11px] font-semibold text-emerald-100/90 uppercase tracking-wider">Ver tabela de preços & simular &rarr;</span>
-                            </div>
+                    <!-- Botões CTA -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-base shadow-xl shadow-pit-amber/20 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Pedir Socorro Agora</span>
                         </a>
+                        <a href="#precos" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-white font-semibold text-base transition-all">
+                            <i class="fa-solid fa-tags text-pit-amber"></i>
+                            <span>Ver Tabela de Preços</span>
+                        </a>
+                    </div>
 
-                        <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-white font-bold text-sm transition-all">
-                            <i class="fa-solid fa-bolt-lightning text-pit-amber"></i>
-                            <span>Socorro Direto</span>
-                        </a>
+                    <!-- Métricas Rápidas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-pit-border">
+                        <div>
+                            <p class="font-extrabold text-2xl sm:text-3xl text-white">24/7</p>
+                            <p class="text-xs sm:text-sm text-pit-muted">Resposta de Urgência</p>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-2xl sm:text-3xl text-pit-amber">4 Zonas</p>
+                            <p class="text-xs sm:text-sm text-pit-muted">Cobertura Regional</p>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-2xl sm:text-3xl text-pit-emerald">WhatsApp</p>
+                            <p class="text-xs sm:text-sm text-pit-muted">Orçamento Direto</p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Resumo compacto de zonas -->
+                <!-- Coluna Direita: Atuação Geográfica (Dinâmica) -->
                 <div class="lg:col-span-5">
-                    <div class="bg-pit-surface border border-pit-border rounded-2xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-pit-amber">
-                                <i class="fa-solid fa-location-dot mr-1"></i>Zonas de Cobertura
-                            </span>
-                            <a href="#precos" class="text-xs font-bold text-pit-emerald hover:underline">Ver preços &darr;</a>
+                    <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-pit-amber">Atuação Geográfica</span>
+                                <h2 class="font-bold text-xl text-white mt-0.5">Zonas de Cobertura</h2>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-pit-bg border border-pit-border flex items-center justify-center text-pit-amber">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
                         </div>
-                        <div id="hero-zones-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                        <div id="hero-zones-container" class="space-y-3.5">
+                            <!-- Renderizado dinamicamente via JS -->
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-pit-border flex items-center justify-between text-xs text-pit-muted">
+                            <span><i class="fa-solid fa-shield-halved text-pit-emerald mr-1.5"></i>Unidade móvel equipada</span>
+                            <a href="#contacto" class="text-pit-amber font-semibold hover:underline">Solicitar na minha zona &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Grelha Principal de Serviços Automotivos (Dinâmica) -->
+            <div class="mt-20 pt-16 border-t border-pit-border">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-pit-amber">Atuação Automotiva</span>
+                        <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+                            Serviços Essenciais no Local
+                        </h2>
+                    </div>
+                    <p class="text-sm text-pit-muted max-w-md">
+                        Intervenções rápidas com peças certificadas e diagnóstico preciso onde a sua viatura estiver.
+                    </p>
+                </div>
+
+                <div id="core-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Renderizado dinamicamente via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECÇÃO 2: MISSÃO                                                      -->
+    <!-- ===================================================================== -->
+    <section id="missao" class="scroll-mt-24 py-20 bg-pit-surface/40 border-y border-pit-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-pit-amber/15 text-pit-amber text-xs font-bold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>A Nossa Missão</span>
+                </div>
+                <h2 class="font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                    Devolver mobilidade com rapidez, rigor técnico e preços honestos em toda a Beira Interior.
+                </h2>
+                <p class="text-pit-muted mt-4 text-base leading-relaxed">
+                    A <strong class="text-white">PITSTOPEXPRESS</strong> existe para eliminar o transtorno das avarias inesperadas e das longas esperas em oficina. Levamos assistência automóvel móvel e manutenção preventiva diretamente ao condutor na <strong class="text-white">Covilhã, Guarda, Castelo Branco</strong> e localidades vizinhas, reduzindo o tempo de imobilização da sua viatura.
+                </p>
+            </div>
+
+            <!-- 3 Pilares da Missão -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-pit-surface border border-pit-border rounded-3xl p-7 hover:border-pit-amber/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-pit-amber/15 text-pit-amber flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-white mb-2">Rapidez no Terreno</h3>
+                    <p class="text-sm text-pit-muted leading-relaxed">
+                        Deslocação ágil com unidades móveis preparadas para resolver arranque de baterias, furos e revisões rápidas diretamente no local onde se encontra.
+                    </p>
+                </div>
+
+                <div class="bg-pit-surface border border-pit-border rounded-3xl p-7 hover:border-pit-emerald/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-handshake-angle text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-white mb-2">Transparência Total</h3>
+                    <p class="text-sm text-pit-muted leading-relaxed">
+                        Sem surpresas na fatura. Comunicamos o diagnóstico de forma clara e apresentamos o valor do serviço antes de iniciar qualquer trabalho.
+                    </p>
+                </div>
+
+                <div class="bg-pit-surface border border-pit-border rounded-3xl p-7 hover:border-sky-400/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-white mb-2">Rigor Técnico</h3>
+                    <p class="text-sm text-pit-muted leading-relaxed">
+                        Utilizamos óleos homologados, baterias certificadas e ferramentas calibradas, assegurando a máxima segurança em travões e componentes críticos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECÇÃO 3: VISÃO                                                       -->
+    <!-- ===================================================================== -->
+    <section id="visao" class="scroll-mt-24 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-500/15 text-sky-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>A Nossa Visão</span>
+                    </div>
+                    <h2 class="font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                        Ser a referência líder em assistência automóvel móvel na Covilhã, Guarda e Castelo Branco.
+                    </h2>
+                    <p class="text-pit-muted text-base leading-relaxed">
+                        Projetamos o futuro da manutenção automóvel de proximidade no interior do país: uma rede moderna de unidades móveis interligadas, capaz de combinar equipamento de diagnóstico avançado com um atendimento humano, próximo e disponível quando os condutores mais precisam.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-pit-amber/15 text-pit-amber flex items-center justify-center">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Diagnóstico Moderno</h3>
+                        <p class="text-xs text-pit-muted leading-relaxed">
+                            Equipamento eletrónico portátil de última geração para leitura de avarias, reset de manutenção e testes de carga de bateria no local.
+                        </p>
+                    </div>
+
+                    <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center">
+                            <i class="fa-solid fa-map-pin"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Expansão Regional</h3>
+                        <p class="text-xs text-pit-muted leading-relaxed">
+                            Consolidar o eixo Covilhã – Guarda – Castelo Branco e responder com flexibilidade a pedidos em concelhos limítrofes.
+                        </p>
+                    </div>
+
+                    <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Gestão Responsável</h3>
+                        <p class="text-xs text-pit-muted leading-relaxed">
+                            Recolha limpa e encaminhamento certificado de óleos usados, filtros e baterias substituídas sem deixar resíduos no local.
+                        </p>
+                    </div>
+
+                    <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Proximidade Humana</h3>
+                        <p class="text-xs text-pit-muted leading-relaxed">
+                            Atendimento direto via WhatsApp, sem centrais automáticas impessoais, acompanhando particulares e pequenas frotas locais.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -150,98 +348,101 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. TABELA DE PREÇOS & SIMULADOR (LOGO ABAIXO DO INÍCIO)               -->
+    <!-- SECÇÃO 4: TABELA DE PREÇOS & SIMULADOR RÁPIDO DE ORÇAMENTO            -->
     <!-- ===================================================================== -->
-    <section id="precos" class="scroll-mt-16 py-10 sm:py-12 bg-pit-surface/40 border-y border-pit-border">
+    <section id="precos" class="scroll-mt-24 py-20 bg-pit-surface/40 border-y border-pit-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Banner Grande WhatsApp -> Tabelas de Preço -->
-            <div class="mb-7 p-4 sm:p-5 rounded-2xl bg-pit-surface border-2 border-pit-emerald/50 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
-                <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 rounded-2xl bg-pit-emerald text-white flex items-center justify-center shrink-0 shadow-lg shadow-pit-emerald/25">
-                        <i class="fa-brands fa-whatsapp text-3xl"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-extrabold text-xl sm:text-2xl text-white">
-                            Tabela de Preços & Orçamento via WhatsApp
-                        </h2>
-                        <p class="text-xs sm:text-sm text-pit-muted">
-                            Selecione os serviços abaixo ou clique para pedir orçamento direto com os valores da tabela.
-                        </p>
-                    </div>
-                </div>
-                <button type="button" onclick="transferSimulatorToContact()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-pit-emerald/20 transition-all shrink-0 cursor-pointer">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>Pedir Orçamento Agora</span>
-                </button>
-            </div>
-
-            <!-- Pesquisa e Categorias -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
-                <div class="relative w-full md:w-64">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pit-muted text-xs"></i>
-                    <input type="text" id="price-search-input" oninput="renderPricingTable()" placeholder="Pesquisar serviço..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-pit-bg border border-pit-border text-xs text-white placeholder-pit-muted focus:outline-none focus:border-pit-amber">
+            
+            <!-- Cabeçalho + Pesquisa + Filtros -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-pit-amber">Preçário Transparente</span>
+                    <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+                        Tabela de Preços & Simulador
+                    </h2>
+                    <p class="text-pit-muted mt-2 text-sm sm:text-base max-w-2xl">
+                        Consulte os valores base de cada intervenção ou selecione vários serviços no simulador para obter uma estimativa imediata.
+                    </p>
                 </div>
 
-                <div id="category-filter-pills" class="flex flex-wrap gap-1.5">
-                    <button type="button" data-category="todos" class="cat-pill active px-3 py-1.5 rounded-xl text-xs font-bold bg-pit-amber text-pit-bg transition-all">Todos</button>
-                    <button type="button" data-category="Manutenção" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Manutenção</button>
-                    <button type="button" data-category="Emergência" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Emergência</button>
-                    <button type="button" data-category="Travagem" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Travagem</button>
-                    <button type="button" data-category="Pneus" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Pneus</button>
+                <!-- Barra de Pesquisa e Filtros -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pit-muted text-xs"></i>
+                        <input type="text" id="price-search-input" oninput="renderPricingTable()" placeholder="Pesquisar serviço..." class="w-full sm:w-56 pl-9 pr-4 py-2 rounded-xl bg-pit-bg border border-pit-border text-xs text-white placeholder-pit-muted focus:outline-none focus:border-pit-amber">
+                    </div>
+
+                    <div id="category-filter-pills" class="flex flex-wrap gap-1.5">
+                        <button type="button" data-category="todos" class="cat-pill active px-3.5 py-2 rounded-xl text-xs font-bold bg-pit-amber text-pit-bg transition-all">Todos</button>
+                        <button type="button" data-category="Manutenção" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Manutenção</button>
+                        <button type="button" data-category="Emergência" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Emergência</button>
+                        <button type="button" data-category="Travagem" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Travagem</button>
+                        <button type="button" data-category="Pneus" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all">Pneus</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Tabela + Simulador -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-8 bg-pit-surface border border-pit-border rounded-2xl overflow-hidden shadow-xl">
+            <!-- Layout Tabela + Simulador -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Tabela de Preços -->
+                <div class="lg:col-span-8 bg-pit-surface border border-pit-border rounded-3xl overflow-hidden shadow-xl">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-pit-bg border-b border-pit-border text-[11px] uppercase tracking-wider text-pit-muted">
-                                    <th class="py-3 px-4 font-semibold">Serviço</th>
-                                    <th class="py-3 px-3 font-semibold hidden sm:table-cell">Tempo</th>
-                                    <th class="py-3 px-4 font-semibold text-right">Preço</th>
-                                    <th class="py-3 px-3 font-semibold text-center">Orçar</th>
+                                    <th class="py-4 px-5 font-semibold">Serviço & Descrição</th>
+                                    <th class="py-4 px-4 font-semibold hidden sm:table-cell">Tempo Est.</th>
+                                    <th class="py-4 px-5 font-semibold text-right">Valor</th>
+                                    <th class="py-4 px-4 font-semibold text-center">Simulador</th>
                                 </tr>
                             </thead>
-                            <tbody id="pricing-table-body" class="divide-y divide-pit-border text-sm"></tbody>
+                            <tbody id="pricing-table-body" class="divide-y divide-pit-border text-sm">
+                                <!-- Renderizado dinamicamente via JS -->
+                            </tbody>
                         </table>
                     </div>
-                    <div class="px-4 py-3 bg-pit-bg/70 border-t border-pit-border text-xs text-pit-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <span>* Itens "Sob consulta" variam conforme viatura ou peça.</span>
+                    <div class="p-4 bg-pit-bg/70 border-t border-pit-border text-xs text-pit-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span>* Valores indicativos com IVA incluído. Trabalhos marcados como "Sob consulta" dependem da viatura/peça.</span>
                         <span class="text-pit-emerald font-semibold">Covilhã: Deslocação incluída!</span>
                     </div>
                 </div>
 
-                <!-- Simulador Rápido -->
-                <div id="simulator-box" class="lg:col-span-4 bg-pit-surface border border-pit-border rounded-2xl p-5 shadow-xl lg:sticky lg:top-20">
-                    <div class="flex items-center gap-2.5 mb-4">
-                        <div class="w-9 h-9 rounded-xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                <!-- Simulador Rápido de Orçamento -->
+                <div class="lg:col-span-4 bg-pit-surface border border-pit-border rounded-3xl p-6 sm:p-7 shadow-xl sticky top-24">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-pit-amber/15 text-pit-amber flex items-center justify-center">
+                            <i class="fa-solid fa-calculator"></i>
                         </div>
                         <div>
-                            <h3 class="font-bold text-base text-white">Simulador & Orçamento</h3>
-                            <p class="text-[11px] text-pit-muted">Calcule e envie direto no WhatsApp</p>
+                            <h3 class="font-bold text-lg text-white">Simulador Rápido</h3>
+                            <p class="text-xs text-pit-muted">Calcule a estimativa para a sua zona</p>
                         </div>
                     </div>
 
-                    <div class="space-y-3.5">
+                    <div class="space-y-4">
+                        <!-- Escolha de Zona -->
                         <div>
-                            <label for="sim-zone-select" class="block text-[11px] font-bold text-pit-muted uppercase tracking-wider mb-1">
+                            <label for="sim-zone-select" class="block text-xs font-bold text-pit-muted uppercase tracking-wider mb-1.5">
                                 1. Localidade / Zona
                             </label>
-                            <select id="sim-zone-select" onchange="calculateSimulator()" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber"></select>
+                            <select id="sim-zone-select" onchange="calculateSimulator()" class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm focus:outline-none focus:border-pit-amber">
+                                <!-- Renderizado dinamicamente -->
+                            </select>
                         </div>
 
+                        <!-- Seleção de Serviços -->
                         <div>
-                            <span class="block text-[11px] font-bold text-pit-muted uppercase tracking-wider mb-1">
-                                2. Serviços Selecionados
+                            <span class="block text-xs font-bold text-pit-muted uppercase tracking-wider mb-1.5">
+                                2. Serviços Pretendidos
                             </span>
-                            <div id="sim-services-checklist" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+                            <div id="sim-services-checklist" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                <!-- Renderizado dinamicamente -->
+                            </div>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-pit-bg border border-pit-border space-y-1.5">
+                        <!-- Painel de Total -->
+                        <div class="p-4 rounded-2xl bg-pit-bg border border-pit-border space-y-2">
                             <div class="flex justify-between text-xs text-pit-muted">
                                 <span>Subtotal serviços:</span>
                                 <span id="sim-subtotal-display" class="text-white font-semibold">0,00 €</span>
@@ -250,176 +451,167 @@
                                 <span>Deslocação:</span>
                                 <span id="sim-fee-display" class="text-pit-emerald font-semibold">0,00 €</span>
                             </div>
-                            <div class="pt-2 border-t border-pit-border flex items-baseline justify-between gap-2">
-                                <span class="text-xs font-bold text-white">Total Estimado:</span>
-                                <span id="sim-total-display" class="font-extrabold text-lg text-pit-amber text-right">0,00 €</span>
+                            <div class="pt-2.5 border-t border-pit-border flex items-baseline justify-between gap-2">
+                                <span class="text-sm font-bold text-white">Total Estimado:</span>
+                                <span id="sim-total-display" class="font-extrabold text-xl text-pit-amber text-right">0,00 €</span>
                             </div>
                             <p id="sim-consult-note" class="hidden text-[11px] text-amber-300/90 pt-1">
-                                <i class="fa-solid fa-circle-info mr-1"></i>Inclui item(s) sob consulta. Confirmamos no WhatsApp.
+                                <i class="fa-solid fa-circle-info mr-1"></i>Inclui item(s) sob consulta. Confirmaremos o valor final via WhatsApp.
                             </p>
                         </div>
 
-                        <button type="button" onclick="transferSimulatorToContact()" class="w-full py-3.5 px-4 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-extrabold text-sm shadow-lg shadow-pit-emerald/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Pedir Orçamento no WhatsApp</span>
+                        <button type="button" onclick="transferSimulatorToContact()" class="w-full py-3.5 px-5 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-bold text-sm shadow-lg shadow-pit-emerald/20 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Avançar para Pedido WhatsApp</span>
                         </button>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. CONTACTO DIRETO POR WHATSAPP                                       -->
+    <!-- SECÇÃO 5: CONTACTO (ENVIO EXCLUSIVO POR WHATSAPP)                     -->
     <!-- ===================================================================== -->
-    <section id="contacto" class="scroll-mt-16 py-10 sm:py-12">
+    <section id="contacto" class="scroll-mt-24 py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-pit-surface border border-pit-border rounded-2xl p-5 sm:p-8 shadow-xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div class="lg:col-span-5 space-y-4">
+            <div class="bg-pit-surface border border-pit-border rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Coluna Esquerda: Info Direta -->
+                    <div class="lg:col-span-5 space-y-6">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-pit-amber">Atendimento Direto</span>
-                            <h2 class="font-extrabold text-2xl text-white mt-1">Pedir Assistência ou Orçamento</h2>
-                            <p class="text-xs sm:text-sm text-pit-muted mt-1.5">
-                                Envie os detalhes para abrir o <strong class="text-pit-emerald">WhatsApp</strong> com a mensagem pronta.
+                            <h2 class="font-extrabold text-3xl text-white mt-1.5">Pedir Assistência ou Orçamento</h2>
+                            <p class="text-sm text-pit-muted mt-2.5 leading-relaxed">
+                                Preencha os dados ao lado. Ao submeter, abrimos diretamente o <strong class="text-pit-emerald">WhatsApp da PITSTOPEXPRESS</strong> com a mensagem formatada e registamos o seu pedido para resposta imediata.
                             </p>
                         </div>
 
-                        <div class="space-y-2.5">
-                            <div class="p-3.5 rounded-xl bg-pit-bg border border-pit-border flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <div class="space-y-4 pt-2">
+                            <!-- Cartão WhatsApp Direto -->
+                            <div class="p-4 rounded-2xl bg-pit-bg border border-pit-border flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
                                 </div>
                                 <div>
-                                    <p id="contact-whatsapp-display" class="font-bold text-sm text-white">+351 931 461 514</p>
-                                    <p id="contact-phone-display" class="text-xs text-pit-emerald">Linha Direta: +351 931461514</p>
+                                    <p class="text-xs text-pit-muted">WhatsApp Central & Urgências</p>
+                                    <p id="contact-whatsapp-display" class="font-bold text-lg text-white">+351 960 000 000</p>
+                                    <p id="contact-phone-display" class="text-xs text-pit-emerald mt-0.5">Linha Direta: +351 275 000 911</p>
                                 </div>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-pit-bg border border-pit-border flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-pit-amber/15 text-pit-amber flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-clock text-sm"></i>
+                            <!-- Cartão Horário -->
+                            <div class="p-4 rounded-2xl bg-pit-bg border border-pit-border flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-pit-amber/15 text-pit-amber flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock text-base"></i>
                                 </div>
-                                <p id="contact-hours-display" class="text-xs font-medium text-pit-text"></p>
+                                <div>
+                                    <p class="text-xs text-pit-muted">Horário de Funcionamento</p>
+                                    <p id="contact-hours-display" class="font-semibold text-sm text-white mt-0.5">Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7</p>
+                                </div>
+                            </div>
+
+                            <!-- Cartão Zonas -->
+                            <div class="p-4 rounded-2xl bg-pit-bg border border-pit-border flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-map-location-dot text-base"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-pit-muted">Zonas de Cobertura</p>
+                                    <p id="contact-zones-summary" class="font-semibold text-sm text-white mt-0.5">Covilhã, Guarda, Castelo Branco e Outras localidades</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Coluna Direita: Formulário Exclusivo WhatsApp -->
                     <div class="lg:col-span-7">
-                        <form id="whatsapp-request-form" onsubmit="submitWhatsAppRequest(event)" class="space-y-3">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <form id="whatsapp-request-form" onsubmit="submitWhatsAppRequest(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="req-name" class="block text-xs font-semibold text-pit-text mb-1">Nome *</label>
-                                    <input type="text" id="req-name" required placeholder="Ex: Carlos Mendes" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
+                                    <label for="req-name" class="block text-xs font-semibold text-pit-text mb-1.5">Nome completo *</label>
+                                    <input type="text" id="req-name" required placeholder="Ex: Carlos Mendes" class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
                                 </div>
                                 <div>
-                                    <label for="req-phone" class="block text-xs font-semibold text-pit-text mb-1">Telemóvel *</label>
-                                    <input type="tel" id="req-phone" required placeholder="Ex: 912 345 678" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="req-vehicle" class="block text-xs font-semibold text-pit-text mb-1">Viatura / Matrícula *</label>
-                                    <input type="text" id="req-vehicle" required placeholder="Ex: AA-00-BB • VW Golf" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
-                                </div>
-                                <div>
-                                    <label for="req-zone" class="block text-xs font-semibold text-pit-text mb-1">Localidade *</label>
-                                    <select id="req-zone" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber"></select>
+                                    <label for="req-phone" class="block text-xs font-semibold text-pit-text mb-1.5">Telemóvel *</label>
+                                    <input type="tel" id="req-phone" required placeholder="Ex: 912 345 678" class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
                                 </div>
                             </div>
 
-                            <div>
-                                <label for="req-service" class="block text-xs font-semibold text-pit-text mb-1">Serviço pretendido *</label>
-                                <select id="req-service" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber"></select>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="req-vehicle" class="block text-xs font-semibold text-pit-text mb-1.5">Viatura / Matrícula *</label>
+                                    <input type="text" id="req-vehicle" required placeholder="Ex: AA-00-BB • VW Golf 1.6 TDI" class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber">
+                                </div>
+                                <div>
+                                    <label for="req-zone" class="block text-xs font-semibold text-pit-text mb-1.5">Localidade *</label>
+                                    <select id="req-zone" required class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm focus:outline-none focus:border-pit-amber">
+                                        <!-- Renderizado dinamicamente -->
+                                    </select>
+                                </div>
                             </div>
 
                             <div>
-                                <label for="req-notes" class="block text-xs font-semibold text-pit-text mb-1">Localização exata / Observações *</label>
-                                <textarea id="req-notes" rows="2" required placeholder="Rua, ponto de referência ou detalhes do orçamento..." class="w-full px-3.5 py-2.5 rounded-xl bg-pit-bg border border-pit-border text-white text-xs placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber"></textarea>
+                                <label for="req-service" class="block text-xs font-semibold text-pit-text mb-1.5">Serviço pretendido *</label>
+                                <select id="req-service" required class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm focus:outline-none focus:border-pit-amber">
+                                    <!-- Renderizado dinamicamente -->
+                                </select>
                             </div>
 
-                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-extrabold text-sm shadow-lg shadow-pit-emerald/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <div>
+                                <label for="req-notes" class="block text-xs font-semibold text-pit-text mb-1.5">Localização exata / Observações *</label>
+                                <textarea id="req-notes" rows="3" required placeholder="Indique a rua, ponto de referência, sintoma da avaria ou detalhes do orçamento..." class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm placeholder-pit-muted/60 focus:outline-none focus:border-pit-amber"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-extrabold text-base shadow-xl shadow-pit-emerald/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
                                 <span>Enviar Pedido pelo WhatsApp</span>
                             </button>
                         </form>
 
-                        <div id="whatsapp-confirmation-card" class="hidden p-5 rounded-2xl bg-pit-bg border-2 border-pit-emerald/50 space-y-4">
-                            <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-pit-emerald text-xl"></i>
+                        <!-- Cartão de Confirmação Pós-Envio -->
+                        <div id="whatsapp-confirmation-card" class="hidden p-6 rounded-2xl bg-pit-bg border-2 border-pit-emerald/50 space-y-5 shadow-2xl">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-pit-emerald/15 text-pit-emerald flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                                    </div>
                                     <div>
-                                        <h3 class="font-bold text-white text-sm">Pedido Registado!</h3>
-                                        <p class="text-[11px] text-pit-emerald">Pronto para envio no WhatsApp</p>
+                                        <h3 class="font-bold text-white text-lg">Pedido Registado com Sucesso!</h3>
+                                        <p class="text-xs text-pit-emerald">Enviado diretamente para o WhatsApp da PITSTOPEXPRESS</p>
                                     </div>
                                 </div>
                                 <span id="conf-ref-badge" class="px-2.5 py-1 rounded-lg bg-pit-surface border border-pit-border text-xs font-mono font-bold text-pit-amber">#PSE-0000</span>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <a id="conf-reopen-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-bold text-xs text-center flex items-center justify-center gap-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a id="conf-reopen-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white font-bold text-xs text-center transition-colors flex items-center justify-center gap-2">
                                     <i class="fa-brands fa-whatsapp text-base"></i>
                                     <span>Abrir WhatsApp Novamente</span>
                                 </a>
-                                <button type="button" id="conf-copy-btn" onclick="copyRequestSummary()" class="py-2.5 px-3.5 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-white font-bold text-xs flex items-center justify-center gap-2">
+                                <button type="button" id="conf-copy-btn" onclick="copyRequestSummary()" class="py-3 px-4 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
                                     <i class="fa-regular fa-copy text-pit-amber"></i>
-                                    <span>Copiar Resumo</span>
+                                    <span>Copiar Resumo do Pedido</span>
                                 </button>
                             </div>
 
-                            <pre id="conf-message-preview" class="bg-pit-surface border border-pit-border rounded-xl p-3 text-xs text-pit-text whitespace-pre-wrap font-sans max-h-32 overflow-y-auto"></pre>
+                            <div class="bg-pit-surface border border-pit-border rounded-xl p-3.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-pit-muted mb-1.5">Mensagem Gerada:</p>
+                                <pre id="conf-message-preview" class="text-xs text-pit-text whitespace-pre-wrap font-sans leading-relaxed max-h-40 overflow-y-auto"></pre>
+                            </div>
 
-                            <div class="text-right">
-                                <button type="button" onclick="resetContactForm()" class="text-xs font-bold text-pit-amber hover:underline">Novo pedido</button>
+                            <div class="flex items-center justify-between pt-1">
+                                <span class="text-[11px] text-pit-muted">Se o WhatsApp não abriu automaticamente, clique em "Abrir WhatsApp Novamente".</span>
+                                <button type="button" onclick="resetContactForm()" class="text-xs font-bold text-pit-amber hover:underline shrink-0 ml-3">
+                                    Novo pedido
+                                </button>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- 4. MISSÃO & VISÃO EM ABAS (ÚLTIMA COISA ANTES DO RODAPÉ)             -->
-    <!-- ===================================================================== -->
-    <section id="institucional" class="scroll-mt-16 py-10 sm:py-12 bg-pit-surface/40 border-t border-pit-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-pit-amber">Institucional</span>
-                    <h2 class="font-extrabold text-2xl text-white mt-0.5">A Nossa Identidade</h2>
                 </div>
-
-                <!-- Abas Missão / Visão -->
-                <div role="tablist" aria-label="Missão e Visão" class="inline-flex p-1 rounded-2xl bg-pit-bg border border-pit-border self-start sm:self-auto">
-                    <button id="tab-btn-mission" type="button" role="tab" aria-selected="true" onclick="selectInstitutionalTab('mission')" class="inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-pit-amber text-pit-bg transition-all flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-bullseye"></i>
-                        <span>Missão</span>
-                    </button>
-                    <button id="tab-btn-vision" type="button" role="tab" aria-selected="false" onclick="selectInstitutionalTab('vision')" class="inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-pit-muted hover:text-white transition-all flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>Visão</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Conteúdo Aba Missão -->
-            <div id="tab-panel-mission" role="tabpanel" class="bg-pit-surface border border-pit-border rounded-2xl p-5 sm:p-7 space-y-5">
-                <div class="max-w-3xl">
-                    <h3 id="mission-title-display" class="font-bold text-xl sm:text-2xl text-white leading-snug"></h3>
-                    <p id="mission-desc-display" class="text-xs sm:text-sm text-pit-muted mt-2 leading-relaxed"></p>
-                </div>
-                <div id="mission-pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-            </div>
-
-            <!-- Conteúdo Aba Visão -->
-            <div id="tab-panel-vision" role="tabpanel" class="hidden bg-pit-surface border border-pit-border rounded-2xl p-5 sm:p-7 space-y-5">
-                <div class="max-w-3xl">
-                    <h3 id="vision-title-display" class="font-bold text-xl sm:text-2xl text-white leading-snug"></h3>
-                    <p id="vision-desc-display" class="text-xs sm:text-sm text-pit-muted mt-2 leading-relaxed"></p>
-                </div>
-                <div id="vision-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             </div>
         </div>
     </section>
@@ -427,150 +619,242 @@
     <!-- ===================================================================== -->
     <!-- RODAPÉ                                                                -->
     <!-- ===================================================================== -->
-    <footer class="bg-pit-surface border-t border-pit-border py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-pit-amber flex items-center justify-center">
-                    <i class="fa-solid fa-bolt-lightning text-pit-bg text-xs"></i>
+    <footer class="bg-pit-surface border-t border-pit-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-pit-amber flex items-center justify-center">
+                        <i class="fa-solid fa-bolt-lightning text-pit-bg text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg text-white">PITSTOP<span class="text-pit-amber">EXPRESS</span></span>
+                        <p class="text-xs text-pit-muted">Covilhã • Guarda • Castelo Branco • Outras localidades</p>
+                    </div>
                 </div>
-                <span class="font-extrabold text-base text-white">PITSTOP<span class="text-pit-amber">EXPRESS</span></span>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-pit-muted">
-                <a href="#inicio" class="hover:text-white">Início</a>
-                <a href="#precos" class="hover:text-white">Preços</a>
-                <a href="#contacto" class="hover:text-white">Contacto</a>
-                <a href="#institucional" onclick="selectInstitutionalTab('mission')" class="hover:text-white">Missão</a>
-                <a href="#institucional" onclick="selectInstitutionalTab('vision')" class="hover:text-white">Visão</a>
-                <button type="button" onclick="openAdminPortal()" class="text-pit-amber hover:text-amber-300 font-bold">Painel Admin</button>
-            </div>
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-pit-muted">
+                    <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+                    <a href="#missao" class="hover:text-white transition-colors">Missão</a>
+                    <a href="#visao" class="hover:text-white transition-colors">Visão</a>
+                    <a href="#precos" class="hover:text-white transition-colors">Tabela de Preços</a>
+                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+                    <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 text-pit-amber hover:text-amber-300 font-bold transition-colors">
+                        <i class="fa-solid fa-lock text-[11px]"></i>
+                        <span>Painel Admin</span>
+                    </button>
+                </div>
 
-            <p class="text-xs text-pit-muted">&copy; <span id="footer-year">2026</span> PITSTOPEXPRESS</p>
+                <p class="text-xs text-pit-muted">
+                    &copy; <span id="footer-year">2026</span> PITSTOPEXPRESS. Todos os direitos reservados.
+                </p>
+            </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL LOGIN ADMIN                                                     -->
+    <!-- MODAL DE LOGIN DO PAINEL DE CONTROLO ADMINISTRATIVO                   -->
     <!-- ===================================================================== -->
     <div id="admin-login-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-md bg-pit-surface border border-pit-border rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-            <button type="button" onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-pit-bg border border-pit-border text-pit-muted hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-pit-bg border border-pit-border text-pit-muted hover:text-white flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div class="w-11 h-11 rounded-2xl bg-pit-amber/15 text-pit-amber flex items-center justify-center mb-4">
-                <i class="fa-solid fa-shield-halved text-lg"></i>
+
+            <div class="w-12 h-12 rounded-2xl bg-pit-amber/15 text-pit-amber flex items-center justify-center mb-4">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
             </div>
-            <h3 class="font-extrabold text-xl text-white">Acesso Reservado</h3>
-            <p class="text-xs text-pit-muted mt-1">Introduza o PIN para gerir serviços, preços, contactos e pedidos.</p>
-            <form onsubmit="handleAdminLogin(event)" class="mt-5 space-y-4">
+
+            <h3 class="font-extrabold text-2xl text-white">Acesso Reservado</h3>
+            <p class="text-xs text-pit-muted mt-1 leading-relaxed">
+                Introduza o PIN de gestor para aceder ao Painel de Controlo da <strong class="text-white">PITSTOPEXPRESS</strong>.
+            </p>
+
+            <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
                 <div>
-                    <label for="admin-pin-field" class="block text-xs font-semibold text-pit-text mb-1">PIN de Acesso</label>
-                    <input type="password" id="admin-pin-field" required placeholder="PIN..." class="w-full px-4 py-3 rounded-xl bg-pit-bg border border-pit-border text-white text-sm focus:outline-none focus:border-pit-amber">
-                    <p id="admin-login-error" class="hidden text-xs text-rose-400 mt-1">PIN incorreto.</p>
+                    <label for="admin-pin-field" class="block text-xs font-semibold text-pit-text mb-1.5">PIN de Acesso</label>
+                    <div class="relative">
+                        <input type="password" id="admin-pin-field" required placeholder="Introduza o PIN..." class="w-full px-4 py-3 pr-11 rounded-xl bg-pit-bg border border-pit-border text-white text-sm focus:outline-none focus:border-pit-amber">
+                        <button type="button" onclick="toggleAdminPinVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-pit-muted hover:text-white text-xs p-1">
+                            <i id="admin-pin-eye" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs text-rose-400 mt-1.5">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i>PIN incorreto. Tente novamente.
+                    </p>
                 </div>
-                <div class="p-3 rounded-xl bg-pit-bg border border-pit-border text-[11px] text-pit-muted">
-                    PIN inicial: <strong class="text-white font-mono">admin1234</strong>
+
+                <div class="p-3 rounded-xl bg-pit-bg border border-pit-border flex items-center justify-between text-[11px] text-pit-muted">
+                    <span><i class="fa-solid fa-key text-pit-amber mr-1.5"></i>PIN inicial: <strong class="text-white font-mono">admin1234</strong></span>
+                    <span class="text-pit-emerald">Alterável no painel</span>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-sm">Entrar</button>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-sm shadow-lg shadow-pit-amber/20 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar no Painel Admin</span>
+                </button>
             </form>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PAINEL ADMINISTRATIVO                                                 -->
+    <!-- PAINEL DE CONTROLO ADMINISTRATIVO COMPLETO (BACKOFFICE)               -->
     <!-- ===================================================================== -->
     <div id="admin-dashboard-modal" class="fixed inset-0 z-[110] hidden bg-black/90 backdrop-blur-md overflow-y-auto">
         <div class="min-h-screen max-w-7xl mx-auto p-3 sm:p-6 lg:p-8 flex flex-col">
             <div class="bg-pit-surface border border-pit-border rounded-3xl shadow-2xl overflow-hidden flex-1 flex flex-col">
-                <div class="bg-pit-bg border-b border-pit-border px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="font-extrabold text-lg sm:text-xl text-white">Painel PITSTOPEXPRESS</h2>
-                        <p class="text-xs text-pit-muted">Alterações salvas localmente + exportação JSON para o GitHub.</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-pit-surface border border-pit-border text-xs font-semibold text-pit-muted hover:text-rose-300">Sair</button>
-                        <button type="button" onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg text-xs font-extrabold">Voltar ao Site</button>
-                    </div>
-                </div>
-
-                <div class="bg-pit-bg/60 border-b border-pit-border px-5 sm:px-8 pt-2 flex items-center gap-2 overflow-x-auto">
-                    <button type="button" onclick="switchAdminTab('services')" data-tab="services" class="admin-tab active px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-pit-amber text-white bg-pit-surface shrink-0">Serviços & Preços</button>
-                    <button type="button" onclick="switchAdminTab('contacts')" data-tab="contacts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white shrink-0">Contactos & Zonas</button>
-                    <button type="button" onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white shrink-0">
-                        Pedidos <span id="admin-orders-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-pit-elevated text-white text-[10px]">0</span>
-                    </button>
-                    <button type="button" onclick="switchAdminTab('security')" data-tab="security" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white shrink-0">Segurança & Backup</button>
-                </div>
-
-                <div class="p-5 sm:p-8 flex-1 space-y-6">
-                    <!-- TAB 1 -->
-                    <div id="tab-content-services" class="admin-tab-content space-y-5">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-pit-bg border border-pit-border rounded-2xl p-4">
-                            <div class="lg:col-span-6 flex flex-wrap items-center gap-2">
-                                <span class="text-xs font-bold text-white">Reajuste %:</span>
-                                <input type="number" id="bulk-adjust-percent" step="1" value="5" class="w-20 px-3 py-2 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-bold text-center">
-                                <button type="button" onclick="applyBulkAdjustment(1)" class="px-3 py-2 rounded-xl bg-pit-emerald/15 border border-pit-emerald/40 text-pit-emerald text-xs font-bold">+ Aumentar</button>
-                                <button type="button" onclick="applyBulkAdjustment(-1)" class="px-3 py-2 rounded-xl bg-pit-amber/15 border border-pit-amber/40 text-pit-amber text-xs font-bold">- Desconto</button>
+                
+                <!-- Topo do Painel -->
+                <div class="bg-pit-bg border-b border-pit-border px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-pit-amber flex items-center justify-center text-pit-bg shadow-lg">
+                            <i class="fa-solid fa-sliders text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-extrabold text-xl text-white">Painel de Controlo PITSTOPEXPRESS</h2>
+                                <span class="px-2 py-0.5 rounded-md bg-pit-emerald/15 text-pit-emerald text-[10px] font-bold uppercase tracking-wider">Ativo</span>
                             </div>
-                            <div class="lg:col-span-6 flex flex-wrap items-center justify-start lg:justify-end gap-2">
-                                <button type="button" onclick="resetServicesDefaults()" class="px-3.5 py-2 rounded-xl bg-pit-surface border border-pit-border text-xs font-semibold text-pit-muted hover:text-white">Repor Padrão</button>
-                                <button type="button" onclick="openServiceEditor()" class="px-4 py-2 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg text-xs font-extrabold">+ Adicionar Serviço</button>
+                            <p class="text-xs text-pit-muted">Todas as alterações são guardadas e aplicadas imediatamente ao site.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 self-end sm:self-auto">
+                        <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-pit-surface hover:bg-rose-500/20 border border-pit-border hover:border-rose-500/40 text-xs font-semibold text-pit-muted hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Sair</span>
+                        </button>
+                        <button type="button" onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg text-xs font-extrabold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>Voltar ao Site</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Separadores do Painel -->
+                <div class="bg-pit-bg/60 border-b border-pit-border px-5 sm:px-8 pt-3 flex items-center gap-2 overflow-x-auto">
+                    <button type="button" onclick="switchAdminTab('services')" data-tab="services" class="admin-tab active px-4 py-3 rounded-t-xl text-xs font-bold border-b-2 border-pit-amber text-white bg-pit-surface flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-wrench text-pit-amber"></i>
+                        <span>Serviços & Preços</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('contacts')" data-tab="contacts" class="admin-tab px-4 py-3 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-location-dot text-sky-400"></i>
+                        <span>Contactos & Zonas</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab px-4 py-3 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-brands fa-whatsapp text-pit-emerald"></i>
+                        <span>Pedidos Recebidos</span>
+                        <span id="admin-orders-count" class="px-1.5 py-0.5 rounded-full bg-pit-elevated text-white text-[10px]">0</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('security')" data-tab="security" class="admin-tab px-4 py-3 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-pit-muted hover:text-white flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-database text-purple-400"></i>
+                        <span>Segurança & Backup</span>
+                    </button>
+                </div>
+
+                <!-- Conteúdo dos Separadores -->
+                <div class="p-5 sm:p-8 flex-1 space-y-6">
+
+                    <!-- ========================================================= -->
+                    <!-- TAB 1: SERVIÇOS & PREÇOS (COM OPÇÃO "SOB CONSULTA")        -->
+                    <!-- ========================================================= -->
+                    <div id="tab-content-services" class="admin-tab-content space-y-6">
+                        
+                        <!-- Barra de Ferramentas -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-pit-bg border border-pit-border rounded-2xl p-4 sm:p-5">
+                            <div class="lg:col-span-6 flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-white flex items-center gap-1.5 mr-1">
+                                    <i class="fa-solid fa-percent text-pit-amber"></i> Reajuste Rápido:
+                                </span>
+                                <input type="number" id="bulk-adjust-percent" step="1" value="5" class="w-20 px-3 py-2 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-bold text-center focus:outline-none focus:border-pit-amber">
+                                <button type="button" onclick="applyBulkAdjustment(1)" class="px-3 py-2 rounded-xl bg-pit-emerald/15 hover:bg-pit-emerald/25 border border-pit-emerald/40 text-pit-emerald text-xs font-bold transition-colors">
+                                    + Aumentar %
+                                </button>
+                                <button type="button" onclick="applyBulkAdjustment(-1)" class="px-3 py-2 rounded-xl bg-pit-amber/15 hover:bg-pit-amber/25 border border-pit-amber/40 text-pit-amber text-xs font-bold transition-colors">
+                                    - Desconto %
+                                </button>
+                            </div>
+
+                            <div class="lg:col-span-6 flex flex-wrap items-center justify-start lg:justify-end gap-2.5">
+                                <button type="button" onclick="resetServicesDefaults()" class="px-3.5 py-2 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-xs font-semibold text-pit-muted hover:text-white transition-colors">
+                                    <i class="fa-solid fa-rotate-left mr-1"></i> Repor Padrão
+                                </button>
+                                <button type="button" onclick="openServiceEditor()" class="px-4 py-2 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg text-xs font-extrabold shadow-lg shadow-pit-amber/20 transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Adicionar Serviço</span>
+                                </button>
                             </div>
                         </div>
 
+                        <!-- Modal/Caixa Inline Adicionar ou Editar Serviço -->
                         <div id="service-editor-panel" class="hidden bg-pit-bg border-2 border-pit-amber/60 rounded-2xl p-5 space-y-4">
                             <div class="flex items-center justify-between">
-                                <h3 id="service-editor-heading" class="font-bold text-base text-white">Editar Serviço</h3>
-                                <button type="button" onclick="closeServiceEditor()" class="text-pit-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                                <h3 id="service-editor-heading" class="font-bold text-base text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-pen-to-square text-pit-amber"></i>
+                                    <span>Editar Serviço</span>
+                                </h3>
+                                <button type="button" onclick="closeServiceEditor()" class="text-pit-muted hover:text-white text-sm p-1">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
                             </div>
+
                             <form onsubmit="saveServiceForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <input type="hidden" id="srv-form-id">
+
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Nome *</label>
-                                    <input type="text" id="srv-form-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Nome do Trabalho / Serviço *</label>
+                                    <input type="text" id="srv-form-name" required placeholder="Ex: Substituição de Discos e Pastilhas" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
                                     <label class="block text-xs font-semibold text-pit-muted mb-1">Categoria *</label>
-                                    <select id="srv-form-category" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <select id="srv-form-category" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                         <option value="Manutenção">Manutenção</option>
                                         <option value="Emergência">Emergência</option>
                                         <option value="Travagem">Travagem</option>
                                         <option value="Pneus">Pneus</option>
                                     </select>
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Preço (€)</label>
-                                    <input type="number" id="srv-form-price" step="0.50" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-bold disabled:opacity-40">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Preço (€) / Regime *</label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="number" id="srv-form-price" step="0.50" min="0" placeholder="45.00" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-bold focus:outline-none focus:border-pit-amber disabled:opacity-40">
+                                    </div>
                                     <label class="inline-flex items-center gap-2 mt-2 cursor-pointer text-xs text-pit-amber font-semibold">
-                                        <input type="checkbox" id="srv-form-consult" onchange="toggleServiceFormConsultState()" class="w-4 h-4 accent-pit-amber">
+                                        <input type="checkbox" id="srv-form-consult" onchange="toggleServiceFormConsultState()" class="w-4 h-4 rounded accent-pit-amber">
                                         <span>Sob consulta</span>
                                     </label>
                                 </div>
+
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Descrição *</label>
-                                    <input type="text" id="srv-form-desc" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Descrição / O que inclui *</label>
+                                    <input type="text" id="srv-form-desc" required placeholder="Ex: Inclui mão-de-obra especializada e verificação completa" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
                                     <label class="block text-xs font-semibold text-pit-muted mb-1">Tempo Estimado</label>
-                                    <input type="text" id="srv-form-duration" value="30 min" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <input type="text" id="srv-form-duration" placeholder="Ex: 30 - 45 min" value="30 min" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Selo</label>
-                                    <input type="text" id="srv-form-badge" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Selo / Destaque (Opcional)</label>
+                                    <input type="text" id="srv-form-badge" placeholder="Ex: Mais Pedido" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-between pt-3 border-t border-pit-border">
                                     <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-white">
-                                        <input type="checkbox" id="srv-form-active" checked class="w-4 h-4 accent-pit-amber">
-                                        <span>Ativo no site</span>
+                                        <input type="checkbox" id="srv-form-active" checked class="w-4 h-4 rounded accent-pit-amber">
+                                        <span>Ativo (visível no site público)</span>
                                     </label>
-                                    <div class="flex gap-2">
-                                        <button type="button" onclick="closeServiceEditor()" class="px-4 py-2 rounded-xl bg-pit-surface text-pit-muted text-xs font-semibold">Cancelar</button>
-                                        <button type="submit" class="px-5 py-2 rounded-xl bg-pit-amber text-pit-bg text-xs font-extrabold">Guardar</button>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="closeServiceEditor()" class="px-4 py-2 rounded-xl bg-pit-surface text-pit-muted hover:text-white text-xs font-semibold">Cancelar</button>
+                                        <button type="submit" class="px-5 py-2 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg text-xs font-extrabold">Guardar Serviço</button>
                                     </div>
                                 </div>
                             </form>
                         </div>
 
+                        <!-- Tabela de Gestão Inline -->
                         <div class="bg-pit-bg border border-pit-border rounded-2xl overflow-hidden">
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left border-collapse">
@@ -584,318 +868,307 @@
                                             <th class="py-3.5 px-4 text-right">Ações</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="admin-services-tbody" class="divide-y divide-pit-border text-xs"></tbody>
+                                    <tbody id="admin-services-tbody" class="divide-y divide-pit-border text-xs">
+                                        <!-- Renderizado via JS -->
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- TAB 2 -->
+                    <!-- ========================================================= -->
+                    <!-- TAB 2: CONTACTOS & ZONAS DE ATUAÇÃO                       -->
+                    <!-- ========================================================= -->
                     <div id="tab-content-contacts" class="admin-tab-content hidden">
                         <form onsubmit="saveContactsAndZones(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            
+                            <!-- Contactos da Empresa -->
                             <div class="lg:col-span-5 bg-pit-bg border border-pit-border rounded-2xl p-5 space-y-4">
-                                <h3 class="font-bold text-base text-white">Contactos & Operação</h3>
+                                <h3 class="font-bold text-base text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-pit-emerald"></i>
+                                    <span>Contactos & Operação</span>
+                                </h3>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">WhatsApp *</label>
-                                    <input type="text" id="cfg-whatsapp" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-mono">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Número WhatsApp da Empresa (ex: 351960000000) *</label>
+                                    <input type="text" id="cfg-whatsapp" required placeholder="351960000000" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs font-mono focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Telefone *</label>
-                                    <input type="text" id="cfg-phone" required class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Telefone de Exibição *</label>
+                                    <input type="text" id="cfg-phone" required placeholder="+351 275 000 911" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Tempo de Chegada</label>
-                                    <input type="text" id="cfg-arrival" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Tempo Médio de Chegada</label>
+                                    <input type="text" id="cfg-arrival" placeholder="Ex: 30 min" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Horário</label>
-                                    <input type="text" id="cfg-hours" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Horário de Funcionamento</label>
+                                    <input type="text" id="cfg-hours" placeholder="Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
                             </div>
 
-                            <div class="lg:col-span-7 bg-pit-bg border border-pit-border rounded-2xl p-5 space-y-3">
-                                <h3 class="font-bold text-base text-white">Zonas de Atuação</h3>
-                                <div id="admin-zones-list" class="space-y-3"></div>
+                            <!-- Zonas de Atuação Geográfica -->
+                            <div class="lg:col-span-7 bg-pit-bg border border-pit-border rounded-2xl p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-bold text-base text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-map-location-dot text-sky-400"></i>
+                                        <span>Atuação Geográfica (4 Zonas)</span>
+                                    </h3>
+                                    <span class="text-[11px] text-pit-muted">Define taxas no Simulador e Formulário</span>
+                                </div>
+
+                                <div id="admin-zones-list" class="space-y-3">
+                                    <!-- Renderizado via JS -->
+                                </div>
                             </div>
 
                             <div class="lg:col-span-12 flex justify-end">
-                                <button type="submit" class="px-6 py-3 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-sm">Guardar Contactos e Zonas</button>
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-sm shadow-lg shadow-pit-amber/20 transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span>Guardar Contactos e Zonas</span>
+                                </button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- TAB 3 -->
+                    <!-- ========================================================= -->
+                    <!-- TAB 3: PEDIDOS RECEBIDOS                                  -->
+                    <!-- ========================================================= -->
                     <div id="tab-content-orders" class="admin-tab-content hidden space-y-4">
-                        <div class="flex items-center justify-between bg-pit-bg border border-pit-border rounded-2xl p-4">
-                            <h3 class="font-bold text-base text-white">Pedidos Submetidos</h3>
-                            <button type="button" onclick="clearOrdersHistory()" class="px-3.5 py-2 rounded-xl bg-pit-surface border border-pit-border text-xs font-semibold text-pit-muted hover:text-rose-300">Limpar Todos</button>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-pit-bg border border-pit-border rounded-2xl p-4">
+                            <div>
+                                <h3 class="font-bold text-base text-white">Pedidos Submetidos via Website</h3>
+                                <p class="text-xs text-pit-muted">Gerencie o estado dos pedidos e responda diretamente pelo WhatsApp.</p>
+                            </div>
+                            <button type="button" onclick="clearOrdersHistory()" class="px-3.5 py-2 rounded-xl bg-pit-surface hover:bg-rose-500/20 border border-pit-border text-xs font-semibold text-pit-muted hover:text-rose-300 transition-colors self-start sm:self-auto">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Limpar Todos
+                            </button>
                         </div>
-                        <div id="admin-orders-container" class="space-y-3"></div>
+
+                        <div id="admin-orders-container" class="space-y-3">
+                            <!-- Renderizado via JS -->
+                        </div>
                     </div>
 
-                    <!-- TAB 4 -->
+                    <!-- ========================================================= -->
+                    <!-- TAB 4: SEGURANÇA & BACKUP                                 -->
+                    <!-- ========================================================= -->
                     <div id="tab-content-security" class="admin-tab-content hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- Alterar PIN -->
                         <div class="bg-pit-bg border border-pit-border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-bold text-base text-white">Alterar PIN</h3>
+                            <h3 class="font-bold text-base text-white flex items-center gap-2">
+                                <i class="fa-solid fa-key text-pit-amber"></i>
+                                <span>Alterar PIN do Painel Admin</span>
+                            </h3>
+                            <p class="text-xs text-pit-muted">Atualize a palavra-passe de acesso ao painel administrativo.</p>
+
                             <form onsubmit="updateAdminPin(event)" class="space-y-3">
-                                <input type="password" id="pin-new-input" minlength="4" required placeholder="Novo PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
-                                <input type="password" id="pin-confirm-input" minlength="4" required placeholder="Confirmar novo PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-pit-amber text-pit-bg font-extrabold text-xs">Guardar Novo PIN</button>
+                                <div>
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Novo PIN *</label>
+                                    <input type="password" id="pin-new-input" minlength="4" required placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-pit-muted mb-1">Confirmar Novo PIN *</label>
+                                    <input type="password" id="pin-confirm-input" minlength="4" required placeholder="Repita o novo PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
+                                </div>
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-pit-amber hover:bg-pit-amberHover text-pit-bg font-extrabold text-xs transition-colors">
+                                    Guardar Novo PIN
+                                </button>
                             </form>
                         </div>
 
+                        <!-- Backup JSON & Reset Geral -->
                         <div class="bg-pit-bg border border-pit-border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-bold text-base text-white">Backup JSON & Reset</h3>
-                            <div class="flex flex-wrap gap-3">
-                                <button type="button" onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-2">
-                                    <i class="fa-solid fa-download"></i><span>Exportar .JSON</span>
+                            <h3 class="font-bold text-base text-white flex items-center gap-2">
+                                <i class="fa-solid fa-database text-sky-400"></i>
+                                <span>Backup JSON & Restauro</span>
+                            </h3>
+                            <p class="text-xs text-pit-muted leading-relaxed">
+                                Exporte todos os serviços, preços, contactos, zonas e pedidos num ficheiro <strong class="text-white">.json</strong> ou restaure a partir de uma cópia guardada.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <button type="button" onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Exportar Backup (.JSON)</span>
                                 </button>
-                                <label class="px-4 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white font-bold text-xs flex items-center gap-2 cursor-pointer">
-                                    <i class="fa-solid fa-upload text-pit-amber"></i><span>Importar .JSON</span>
+
+                                <label class="px-4 py-2.5 rounded-xl bg-pit-surface hover:bg-pit-elevated border border-pit-border text-white font-bold text-xs transition-colors flex items-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-upload text-pit-amber"></i>
+                                    <span>Importar Backup (.JSON)</span>
                                     <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
                                 </label>
                             </div>
-                            <div class="pt-3 border-t border-pit-border">
-                                <button type="button" onclick="factoryResetAll()" class="px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold text-xs">Repor Dados de Fábrica</button>
+
+                            <div class="pt-4 border-t border-pit-border">
+                                <button type="button" onclick="factoryResetAll()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span>Repor Dados de Fábrica (Reset Completo)</span>
+                                </button>
                             </div>
                         </div>
+
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT PRINCIPAL: ESTADO, RENDERIZAÇÃO, WHATSAPP E BACKOFFICE     -->
+    <!-- ===================================================================== -->
     <script>
-        // =====================================================================
-        // DADOS INICIAIS (EDITE AQUI DIRETO NO GITHUB SE QUISER ATUALIZAR O CÓDIGO)
-        // =====================================================================
-        const INITIAL_DATA = {
-            services: [
-                {
-                    id: "srv-oleo-5w30",
-                    name: "Revisão Geral Óleo + Todos os Filtros",
-                    desc: "Óleo indicado + filtros de Óleo, Combustível, Ar e Habitáculo + inspeção visual, verificação de níveis e reset de revisão.",
-                    category: "Manutenção",
-                    duration: "45 min",
-                    price: 0,
-                    sobConsulta: true,
-                    badge: "Custo Benefício",
-                    active: true
-                },
-                {
-                    id: "srv-oleo-10w40",
-                    name: "Troca de Óleo + Filtro",
-                    desc: "Inclui óleo indicado, filtro de óleo, inspeção visual, verificação de níveis e reset de revisão.",
-                    category: "Manutenção",
-                    duration: "40 min",
-                    price: 0,
-                    sobConsulta: true,
-                    badge: "",
-                    active: true
-                },
-                {
-                    id: "srv-bateria-arranque",
-                    name: "Socorro bateria — Arranque rápido (Booster)",
-                    desc: "Auxílio imediato no local com booster profissional + teste ao alternador.",
-                    category: "Emergência",
-                    duration: "15 min",
-                    price: 20,
-                    sobConsulta: false,
-                    badge: "Urgência 24/7",
-                    active: true
-                },
-                {
-                    id: "srv-bateria-substituicao",
-                    name: "Substituição de bateria nova no local",
-                    desc: "Fornecimento e montagem de bateria nova com garantia + recolha da usada.",
-                    category: "Emergência",
-                    duration: "25 min",
-                    price: 0,
-                    sobConsulta: true,
-                    badge: "",
-                    active: true
-                },
-                {
-                    id: "srv-pneu-furado",
-                    name: "Pneu furado — Reparação ou troca por suplente",
-                    desc: "Reparação rápida de furo no local ou montagem segura da roda suplente e calibragem.",
-                    category: "Pneus",
-                    duration: "25 min",
-                    price: 20,
-                    sobConsulta: false,
-                    badge: "",
-                    active: true
-                },
-                {
-                    id: "srv-travoes-pastilhas",
-                    name: "Trabalhos em Travões — Substituição de Pastilhas e Discos",
-                    desc: "Troca de pastilhas de travão e disco (eixo dianteiro ou traseiro), limpeza e verificação.",
-                    category: "Travagem",
-                    duration: "70 min",
-                    price: 0,
-                    sobConsulta: true,
-                    badge: "",
-                    active: true
-                },
-                {
-                    id: "srv-1796513018728",
-                    name: "Socorro portas — Abertura emergencial de portas",
-                    desc: "Auxílio de abertura de portas através de acessórios sem acesso ao canhão.",
-                    category: "Emergência",
-                    duration: "30 min",
-                    price: 40,
-                    sobConsulta: false,
-                    badge: "",
-                    active: true
-                },
-                {
-                    id: "srv-1796513341731",
-                    name: "Auxílio Inspeção",
-                    desc: "Auxílio de todos periféricos para uma Inspeção prévia aceita",
-                    category: "Manutenção",
-                    duration: "15 min",
-                    price: 18,
-                    sobConsulta: false,
-                    badge: "Mais Barato",
-                    active: true
-                },
-                {
-                    id: "srv-1796514187588",
-                    name: "Troca de Velas",
-                    desc: "Troca e inspeção visual de todas as velas",
-                    category: "Manutenção",
-                    duration: "50 min",
-                    price: 0,
-                    sobConsulta: true,
-                    badge: "",
-                    active: true
-                }
-            ],
-            zones: [
-                {
-                    id: "zone-covilha",
-                    name: "Covilhã",
-                    note: "Sede Principal — Deslocação incluída",
-                    fee: 0,
-                    sobConsulta: false,
-                    primary: true,
-                    active: true
-                },
-                {
-                    id: "zone-guarda",
-                    name: "Guarda",
-                    note: "Eixo A23 / A25",
-                    fee: 10,
-                    sobConsulta: false,
-                    primary: false,
-                    active: true
-                },
-                {
-                    id: "zone-castelo-branco",
-                    name: "Castelo Branco",
-                    note: "Eixo sul A23",
-                    fee: 12,
-                    sobConsulta: false,
-                    primary: false,
-                    active: true
-                },
-                {
-                    id: "zone-outras",
-                    name: "Outras localidades",
-                    note: "Mediante disponibilidade",
-                    fee: 0,
-                    sobConsulta: true,
-                    primary: false,
-                    active: true
-                }
-            ],
-            settings: {
-                whatsapp: "351931461514",
-                phone: "+351 931461514",
-                arrivalTime: "30min a 50 min",
-                hours: "Seg. a Sex.: 18:00 - 00:00 | Sáb. a Dom.: 08:00 - 00:00 | Urgências 24/7"
-            },
-            institutional: {
-                missionTitle: "Devolver mobilidade com rapidez, rigor técnico e preços honestos em toda a Beira Interior.",
-                missionDesc: "A PITSTOPEXPRESS existe para eliminar o transtorno das avarias inesperadas e das longas esperas em oficina. Levamos assistência automóvel móvel e manutenção preventiva diretamente ao condutor na Covilhã, Guarda, Castelo Branco e localidades vizinhas.",
-                missionPillars: [
-                    {
-                        title: "Rapidez no Terreno",
-                        desc: "Deslocação ágil com unidades móveis preparadas para resolver arranque de baterias, furos e revisões rápidas no local.",
-                        icon: "fa-gauge-high",
-                        color: "bg-pit-amber/15 text-pit-amber"
-                    },
-                    {
-                        title: "Transparência Total",
-                        desc: "Sem surpresas na fatura. Diagnóstico claro e valor do serviço comunicado antes de iniciar qualquer trabalho.",
-                        icon: "fa-handshake-angle",
-                        color: "bg-pit-emerald/15 text-pit-emerald"
-                    },
-                    {
-                        title: "Rigor Técnico",
-                        desc: "Óleos homologados, baterias certificadas e ferramentas calibradas para máxima segurança em travões e componentes críticos.",
-                        icon: "fa-screwdriver-wrench",
-                        color: "bg-sky-500/15 text-sky-400"
-                    }
-                ],
-                visionTitle: "Ser a referência líder em assistência automóvel móvel na Covilhã, Guarda e Castelo Branco.",
-                visionDesc: "Projetamos o futuro da manutenção automóvel de proximidade no interior: unidades móveis interligadas, diagnóstico moderno e atendimento humano quando mais precisa.",
-                visionCards: [
-                    {
-                        title: "Diagnóstico Moderno",
-                        desc: "Equipamento eletrónico portátil para leitura de avarias, reset de manutenção e testes de bateria no local.",
-                        icon: "fa-microchip",
-                        color: "bg-pit-amber/15 text-pit-amber"
-                    },
-                    {
-                        title: "Expansão Regional",
-                        desc: "Consolidar Covilhã, Guarda e Castelo Branco com resposta flexível nos concelhos vizinhos.",
-                        icon: "fa-map-pin",
-                        color: "bg-pit-emerald/15 text-pit-emerald"
-                    },
-                    {
-                        title: "Gestão Responsável",
-                        desc: "Recolha limpa e encaminhamento certificado de óleos, filtros e baterias usadas.",
-                        icon: "fa-leaf",
-                        color: "bg-sky-500/15 text-sky-400"
-                    },
-                    {
-                        title: "Proximidade Humana",
-                        desc: "Atendimento direto via WhatsApp, sem centrais automáticas, para particulares e frotas locais.",
-                        icon: "fa-users",
-                        color: "bg-purple-500/15 text-purple-400"
-                    }
-                ]
-            },
-            orders: [
-                {
-                    id: "PSE-4255",
-                    date: "05/12/26, 23:52",
-                    name: "marina",
-                    phone: "923335434",
-                    vehicle: "0582mb",
-                    zone: "Covilhã",
-                    service: "Pneu furado — Reparação ou troca por suplente (20,00 €)",
-                    notes: "estou perto do serra shopping",
-                    status: "Pendente",
-                    waUrl: "https://wa.me/351931461514"
-                }
-            ]
+        const STORAGE_KEYS = {
+            SERVICES: 'pitstopexpress_services_v2',
+            ZONES: 'pitstopexpress_zones_v2',
+            SETTINGS: 'pitstopexpress_settings_v2',
+            ORDERS: 'pitstopexpress_orders_v2',
+            PIN: 'pitstopexpress_pin_v2'
         };
 
-        const STORAGE_KEYS = {
-            SERVICES: 'pitstopexpress_services_v3',
-            ZONES: 'pitstopexpress_zones_v3',
-            SETTINGS: 'pitstopexpress_settings_v3',
-            ORDERS: 'pitstopexpress_orders_v3',
-            PIN: 'pitstopexpress_pin_v3'
+        const DEFAULT_SERVICES = [
+            {
+                id: 'srv-oleo-5w30',
+                name: 'Troca de óleo e filtro (5W30 / 5W40 Sintético)',
+                desc: 'Óleo 100% sintético certificado, filtro novo, verificação de níveis e reset de revisão.',
+                category: 'Manutenção',
+                duration: '45 min',
+                price: 75.00,
+                sobConsulta: false,
+                badge: 'Mais Pedido',
+                active: true,
+                coreIcon: 'fa-oil-can',
+                coreTitle: 'Troca de óleo'
+            },
+            {
+                id: 'srv-oleo-10w40',
+                name: 'Troca de óleo e filtro (10W40 Semi-Sintético)',
+                desc: 'Inclui até 4L de óleo semi-sintético, filtro de óleo novo e inspeção visual.',
+                category: 'Manutenção',
+                duration: '40 min',
+                price: 58.00,
+                sobConsulta: false,
+                badge: '',
+                active: true
+            },
+            {
+                id: 'srv-bateria-arranque',
+                name: 'Socorro bateria — Arranque rápido (Booster)',
+                desc: 'Auxílio imediato no local com booster profissional + teste ao alternador.',
+                category: 'Emergência',
+                duration: '15 min',
+                price: 25.00,
+                sobConsulta: false,
+                badge: 'Urgência 24/7',
+                active: true,
+                coreIcon: 'fa-car-battery',
+                coreTitle: 'Socorro bateria'
+            },
+            {
+                id: 'srv-bateria-substituicao',
+                name: 'Substituição de bateria nova no local',
+                desc: 'Fornecimento e montagem de bateria nova com garantia + recolha da usada.',
+                category: 'Emergência',
+                duration: '25 min',
+                price: 95.00,
+                sobConsulta: false,
+                badge: '',
+                active: true
+            },
+            {
+                id: 'srv-pneu-furado',
+                name: 'Pneu furado — Reparação ou troca por suplente',
+                desc: 'Reparação rápida de furo no local ou montagem segura da roda suplente e calibragem.',
+                category: 'Pneus',
+                duration: '25 min',
+                price: 20.00,
+                sobConsulta: false,
+                badge: '',
+                active: true,
+                coreIcon: 'fa-compact-disc',
+                coreTitle: 'Pneu furado'
+            },
+            {
+                id: 'srv-travoes-pastilhas',
+                name: 'Trabalhos em freios — Substituição de pastilhas',
+                desc: 'Troca de pastilhas de travão (eixo dianteiro ou traseiro), limpeza e verificação.',
+                category: 'Travagem',
+                duration: '50 min',
+                price: 65.00,
+                sobConsulta: false,
+                badge: '',
+                active: true,
+                coreIcon: 'fa-circle-stop',
+                coreTitle: 'Trabalhos em freios'
+            },
+            {
+                id: 'srv-travoes-discos',
+                name: 'Substituição de discos e pastilhas de travão',
+                desc: 'Kit completo de discos e pastilhas homologados com verificação do circuito.',
+                category: 'Travagem',
+                duration: '75 min',
+                price: 0,
+                sobConsulta: true,
+                badge: '',
+                active: true
+            }
+        ];
+
+        const DEFAULT_ZONES = [
+            {
+                id: 'zone-covilha',
+                name: 'Covilhã',
+                note: 'Sede Principal — Deslocação incluída e resposta rápida',
+                fee: 0,
+                sobConsulta: false,
+                primary: true,
+                active: true
+            },
+            {
+                id: 'zone-guarda',
+                name: 'Guarda',
+                note: 'Atuação regular — Cidade e arredores (eixo A23 / A25)',
+                fee: 10,
+                sobConsulta: false,
+                primary: false,
+                active: true
+            },
+            {
+                id: 'zone-castelo-branco',
+                name: 'Castelo Branco',
+                note: 'Atuação regular — Cidade e eixo sul A23',
+                fee: 12,
+                sobConsulta: false,
+                primary: false,
+                active: true
+            },
+            {
+                id: 'zone-outras',
+                name: 'Outras localidades',
+                note: 'Sob consulta / mediante disponibilidade na região',
+                fee: 0,
+                sobConsulta: true,
+                primary: false,
+                active: true
+            }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            whatsapp: '351960000000',
+            phone: '+351 275 000 911',
+            arrivalTime: '30 min',
+            hours: 'Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7'
         };
 
         let state = {
             services: [],
             zones: [],
             settings: {},
-            institutional: INITIAL_DATA.institutional,
             orders: [],
             adminPin: 'admin1234',
             isAuthenticated: false,
@@ -904,24 +1177,27 @@
             lastMessageText: ''
         };
 
+        // =========================================================================
+        // 1. PERSISTÊNCIA SEGURA EM LOCALSTORAGE
+        // =========================================================================
         function loadState() {
             try {
-                const s = localStorage.getItem(STORAGE_KEYS.SERVICES);
-                const z = localStorage.getItem(STORAGE_KEYS.ZONES);
-                const cfg = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-                const ord = localStorage.getItem(STORAGE_KEYS.ORDERS);
-                const pin = localStorage.getItem(STORAGE_KEYS.PIN);
+                const savedServices = localStorage.getItem(STORAGE_KEYS.SERVICES);
+                const savedZones = localStorage.getItem(STORAGE_KEYS.ZONES);
+                const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                const savedPin = localStorage.getItem(STORAGE_KEYS.PIN);
 
-                state.services = s ? JSON.parse(s) : JSON.parse(JSON.stringify(INITIAL_DATA.services));
-                state.zones = z ? JSON.parse(z) : JSON.parse(JSON.stringify(INITIAL_DATA.zones));
-                state.settings = cfg ? { ...INITIAL_DATA.settings, ...JSON.parse(cfg) } : { ...INITIAL_DATA.settings };
-                state.orders = ord ? JSON.parse(ord) : JSON.parse(JSON.stringify(INITIAL_DATA.orders));
-                if (pin) state.adminPin = pin;
-            } catch (_) {
-                state.services = JSON.parse(JSON.stringify(INITIAL_DATA.services));
-                state.zones = JSON.parse(JSON.stringify(INITIAL_DATA.zones));
-                state.settings = { ...INITIAL_DATA.settings };
-                state.orders = JSON.parse(JSON.stringify(INITIAL_DATA.orders));
+                state.services = savedServices ? JSON.parse(savedServices) : JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+                state.zones = savedZones ? JSON.parse(savedZones) : JSON.parse(JSON.stringify(DEFAULT_ZONES));
+                state.settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+                state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+                if (savedPin) state.adminPin = savedPin;
+            } catch (err) {
+                state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+                state.zones = JSON.parse(JSON.stringify(DEFAULT_ZONES));
+                state.settings = { ...DEFAULT_SETTINGS };
+                state.orders = [];
             }
         }
 
@@ -932,7 +1208,9 @@
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
                 localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
                 localStorage.setItem(STORAGE_KEYS.PIN, state.adminPin);
-            } catch (_) {}
+            } catch (err) {
+                // Ignorar erro de quota se ocorrer
+            }
         }
 
         function formatCurrency(val) {
@@ -942,65 +1220,44 @@
         function showToast(msg, isError = false) {
             const container = document.getElementById('toast-container');
             const icon = document.getElementById('toast-icon');
-            document.getElementById('toast-message').textContent = msg;
+            const text = document.getElementById('toast-message');
+
+            text.textContent = msg;
             icon.className = isError
                 ? 'fa-solid fa-circle-exclamation text-rose-400 text-base'
                 : 'fa-solid fa-circle-check text-pit-emerald text-base';
+
             container.classList.remove('hidden');
-            requestAnimationFrame(() => container.classList.remove('translate-y-3', 'opacity-0'));
+            requestAnimationFrame(() => {
+                container.classList.remove('translate-y-3', 'opacity-0');
+            });
+
             clearTimeout(window.__toastTimeout);
             window.__toastTimeout = setTimeout(() => {
                 container.classList.add('translate-y-3', 'opacity-0');
                 setTimeout(() => container.classList.add('hidden'), 300);
-            }, 2800);
+            }, 3000);
         }
 
-        // Abas Missão / Visão no final
-        function selectInstitutionalTab(tab) {
-            const isMission = tab === 'mission';
-            const btnMission = document.getElementById('tab-btn-mission');
-            const btnVision = document.getElementById('tab-btn-vision');
-
-            btnMission.setAttribute('aria-selected', String(isMission));
-            btnVision.setAttribute('aria-selected', String(!isMission));
-
-            btnMission.className = isMission
-                ? 'inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-pit-amber text-pit-bg transition-all flex items-center gap-2 cursor-pointer'
-                : 'inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-pit-muted hover:text-white transition-all flex items-center gap-2 cursor-pointer';
-
-            btnVision.className = !isMission
-                ? 'inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-pit-amber text-pit-bg transition-all flex items-center gap-2 cursor-pointer'
-                : 'inst-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-pit-muted hover:text-white transition-all flex items-center gap-2 cursor-pointer';
-
-            document.getElementById('tab-panel-mission').classList.toggle('hidden', !isMission);
-            document.getElementById('tab-panel-vision').classList.toggle('hidden', isMission);
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DO SITE PÚBLICO
+        // =========================================================================
+        function renderPublicSite() {
+            renderSettingsUI();
+            renderZonesUI();
+            renderCoreServicesGrid();
+            renderPricingTable();
+            renderSimulatorChecklist();
+            renderContactDropdowns();
+            updateOrdersBadges();
         }
 
-        function renderInstitutionalUI() {
-            const inst = state.institutional;
-            document.getElementById('mission-title-display').textContent = inst.missionTitle;
-            document.getElementById('mission-desc-display').textContent = inst.missionDesc;
-            document.getElementById('mission-pillars-grid').innerHTML = inst.missionPillars.map(p => `
-                <div class="p-4 rounded-xl bg-pit-bg border border-pit-border">
-                    <div class="flex items-center gap-2.5 mb-2">
-                        <span class="w-8 h-8 rounded-lg ${p.color} flex items-center justify-center"><i class="fa-solid ${p.icon}"></i></span>
-                        <h4 class="font-bold text-sm text-white">${p.title}</h4>
-                    </div>
-                    <p class="text-xs text-pit-muted leading-relaxed">${p.desc}</p>
-                </div>
-            `).join('');
-
-            document.getElementById('vision-title-display').textContent = inst.visionTitle;
-            document.getElementById('vision-desc-display').textContent = inst.visionDesc;
-            document.getElementById('vision-cards-grid').innerHTML = inst.visionCards.map(c => `
-                <div class="p-4 rounded-xl bg-pit-bg border border-pit-border">
-                    <div class="flex items-center gap-2.5 mb-2">
-                        <span class="w-8 h-8 rounded-lg ${c.color} flex items-center justify-center"><i class="fa-solid ${c.icon}"></i></span>
-                        <h4 class="font-bold text-sm text-white">${c.title}</h4>
-                    </div>
-                    <p class="text-xs text-pit-muted leading-relaxed">${c.desc}</p>
-                </div>
-            `).join('');
+        function renderSettingsUI() {
+            const s = state.settings;
+            document.getElementById('hero-arrival-display').textContent = s.arrivalTime || '30 min';
+            document.getElementById('contact-whatsapp-display').textContent = formatDisplayWhatsApp(s.whatsapp);
+            document.getElementById('contact-phone-display').textContent = `Linha Direta: ${s.phone}`;
+            document.getElementById('contact-hours-display').textContent = s.hours;
         }
 
         function formatDisplayWhatsApp(raw) {
@@ -1011,56 +1268,113 @@
             return raw.startsWith('+') ? raw : `+${raw}`;
         }
 
-        function renderPublicSite() {
-            const s = state.settings;
-            document.getElementById('hero-arrival-display').textContent = s.arrivalTime || '30min a 50 min';
-            document.getElementById('contact-whatsapp-display').textContent = formatDisplayWhatsApp(s.whatsapp);
-            document.getElementById('contact-phone-display').textContent = `Linha Direta: ${s.phone}`;
-            document.getElementById('contact-hours-display').textContent = s.hours;
-
-            renderZonesUI();
-            renderPricingTable();
-            renderSimulatorChecklist();
-            renderContactDropdowns();
-            renderInstitutionalUI();
-            updateOrdersBadges();
-        }
-
         function renderZonesUI() {
             const activeZones = state.zones.filter(z => z.active);
 
-            document.getElementById('hero-zones-container').innerHTML = activeZones.map(z => {
-                const tag = z.sobConsulta
-                    ? `<span class="text-[11px] font-bold text-pit-amber">Sob consulta</span>`
-                    : (Number(z.fee) === 0
-                        ? `<span class="text-[11px] font-bold text-pit-emerald">Incluída</span>`
-                        : `<span class="text-[11px] font-bold text-sky-400">+${formatCurrency(z.fee)}</span>`);
+            // 1. Cartões no Hero
+            const heroContainer = document.getElementById('hero-zones-container');
+            heroContainer.innerHTML = activeZones.map(z => {
+                let badgeHtml = '';
+                if (z.sobConsulta) {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-pit-amber/15 text-pit-amber text-xs font-bold shrink-0">Sob consulta</span>`;
+                } else if (Number(z.fee) === 0) {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-pit-emerald/15 text-pit-emerald text-xs font-bold shrink-0">Incluída</span>`;
+                } else {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 text-xs font-bold shrink-0">+${formatCurrency(z.fee)}</span>`;
+                }
+
+                const cardBorder = z.primary
+                    ? 'bg-pit-bg border-2 border-pit-amber/70'
+                    : 'bg-pit-bg/70 border border-pit-border hover:border-pit-muted/40';
+
+                const dotColor = z.primary ? 'bg-pit-amber ring-4 ring-pit-amber/20' : (z.sobConsulta ? 'bg-pit-muted' : 'bg-pit-emerald');
 
                 return `
-                    <div class="px-3 py-2.5 rounded-xl bg-pit-bg border ${z.primary ? 'border-pit-amber/60' : 'border-pit-border'} flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="font-bold text-xs text-white truncate">${z.name}</p>
-                            <p class="text-[10px] text-pit-muted truncate">${z.note}</p>
+                    <div class="p-4 rounded-2xl ${cardBorder} flex items-center justify-between gap-3 transition-colors">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-3 h-3 rounded-full ${dotColor} shrink-0"></span>
+                            <div>
+                                <h3 class="font-bold text-white text-sm sm:text-base">${z.name}</h3>
+                                <p class="text-xs text-pit-muted">${z.note}</p>
+                            </div>
                         </div>
-                        ${tag}
+                        ${badgeHtml}
                     </div>
                 `;
             }).join('');
 
+            // 2. Resumo na Secção de Contacto
+            const summaryEl = document.getElementById('contact-zones-summary');
+            if (summaryEl) {
+                summaryEl.textContent = activeZones.map(z => z.name).join(', ');
+            }
+
+            // 3. Select do Simulador
             const simSelect = document.getElementById('sim-zone-select');
             const prevSim = simSelect.value;
             simSelect.innerHTML = activeZones.map(z => {
                 const label = z.sobConsulta
-                    ? `${z.name} (Sob consulta)`
-                    : (Number(z.fee) === 0 ? `${z.name} (Incluída)` : `${z.name} (+${formatCurrency(z.fee)})`);
+                    ? `${z.name} (Deslocação sob consulta)`
+                    : (Number(z.fee) === 0 ? `${z.name} (Deslocação incluída)` : `${z.name} (+${formatCurrency(z.fee)})`);
                 return `<option value="${z.id}">${label}</option>`;
             }).join('');
-            if (prevSim && activeZones.some(z => z.id === prevSim)) simSelect.value = prevSim;
+            if (prevSim && activeZones.some(z => z.id === prevSim)) {
+                simSelect.value = prevSim;
+            }
 
+            // 4. Select do Formulário de Contacto
             const reqZoneSelect = document.getElementById('req-zone');
             const prevReqZone = reqZoneSelect.value;
-            reqZoneSelect.innerHTML = activeZones.map(z => `<option value="${z.name}">${z.name}</option>`).join('');
-            if (prevReqZone && activeZones.some(z => z.name === prevReqZone)) reqZoneSelect.value = prevReqZone;
+            reqZoneSelect.innerHTML = activeZones.map(z => {
+                return `<option value="${z.name}">${z.name}</option>`;
+            }).join('');
+            if (prevReqZone && activeZones.some(z => z.name === prevReqZone)) {
+                reqZoneSelect.value = prevReqZone;
+            }
+        }
+
+        function renderCoreServicesGrid() {
+            const grid = document.getElementById('core-services-grid');
+            const activeServices = state.services.filter(s => s.active);
+
+            // Garantir os 4 serviços nucleares em destaque
+            const coreKeys = [
+                { match: 'oleo', title: 'Troca de óleo', icon: 'fa-oil-can', color: 'bg-pit-amber/15 text-pit-amber' },
+                { match: 'bateria', title: 'Socorro bateria', icon: 'fa-car-battery', color: 'bg-pit-emerald/15 text-pit-emerald' },
+                { match: 'pneu', title: 'Pneu furado', icon: 'fa-compact-disc', color: 'bg-sky-500/15 text-sky-400' },
+                { match: 'travoes', title: 'Trabalhos em freios', icon: 'fa-circle-stop', color: 'bg-rose-500/15 text-rose-400' }
+            ];
+
+            grid.innerHTML = coreKeys.map(item => {
+                const srv = activeServices.find(s => s.id.includes(item.match)) || activeServices[0];
+                if (!srv) return '';
+
+                const priceDisplay = srv.sobConsulta
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-pit-amber/15 text-pit-amber text-xs font-bold">Sob consulta</span>`
+                    : `<span class="font-extrabold text-lg text-pit-amber">${formatCurrency(srv.price)}</span>`;
+
+                return `
+                    <article class="group bg-pit-surface border border-pit-border hover:border-pit-amber/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid ${item.icon} text-xl"></i>
+                                </div>
+                                <span class="text-xs text-pit-muted"><i class="fa-regular fa-clock mr-1"></i>${srv.duration}</span>
+                            </div>
+                            <h3 class="font-bold text-xl text-white mb-2">${item.title}</h3>
+                            <p class="text-sm text-pit-muted leading-relaxed mb-5">${srv.desc}</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-pit-border flex items-center justify-between gap-2">
+                            <div>${priceDisplay}</div>
+                            <button type="button" onclick="quickRequestService('${srv.id}')" class="px-3.5 py-2 rounded-xl bg-pit-bg hover:bg-pit-amber text-white hover:text-pit-bg border border-pit-border hover:border-pit-amber text-xs font-bold transition-colors">
+                                Pedir Serviço
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
         }
 
         function renderPricingTable() {
@@ -1076,35 +1390,39 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-8 px-4 text-center text-pit-muted text-xs">Nenhum serviço encontrado.</td></tr>`;
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-10 px-5 text-center text-pit-muted text-sm">
+                            Nenhum serviço encontrado com os filtros atuais.
+                        </td>
+                    </tr>
+                `;
                 return;
             }
 
             tbody.innerHTML = filtered.map(srv => {
                 const badgeHtml = srv.badge
-                    ? `<span class="ml-2 px-2 py-0.5 rounded bg-pit-amber/15 text-pit-amber text-[10px] font-bold">${srv.badge}</span>`
+                    ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-pit-amber/15 text-pit-amber text-[11px] font-bold">${srv.badge}</span>`
                     : '';
 
                 const priceCell = srv.sobConsulta
                     ? `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-pit-amber/15 border border-pit-amber/30 text-pit-amber text-xs font-bold">Sob consulta</span>`
-                    : `<span class="font-extrabold text-sm sm:text-base text-white">${formatCurrency(srv.price)}</span>`;
+                    : `<span class="font-extrabold text-base text-white">${formatCurrency(srv.price)}</span>`;
 
                 const isSelected = state.simSelectedIds.has(srv.id);
 
                 return `
                     <tr class="hover:bg-pit-elevated/40 transition-colors">
-                        <td class="py-3 px-4">
-                            <div class="flex flex-wrap items-center">
-                                <span class="font-bold text-white text-xs sm:text-sm">${srv.name}</span>
-                                ${badgeHtml}
-                            </div>
-                            <p class="text-[11px] text-pit-muted mt-0.5">${srv.desc}</p>
+                        <td class="py-4 px-5">
+                            <p class="font-bold text-white">${srv.name}</p>
+                            <p class="text-xs text-pit-muted mt-0.5">${srv.desc}</p>
+                            ${badgeHtml}
                         </td>
-                        <td class="py-3 px-3 text-xs text-pit-muted hidden sm:table-cell whitespace-nowrap">${srv.duration}</td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap">${priceCell}</td>
-                        <td class="py-3 px-3 text-center whitespace-nowrap">
-                            <button type="button" onclick="toggleServiceInSimulator('${srv.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${isSelected ? 'bg-pit-emerald text-white border-pit-emerald' : 'bg-pit-bg hover:bg-pit-elevated text-white border-pit-border'}">
-                                ${isSelected ? '<i class="fa-brands fa-whatsapp mr-1"></i>No orçamento' : '<i class="fa-brands fa-whatsapp text-pit-emerald mr-1"></i>Orçar'}
+                        <td class="py-4 px-4 text-xs text-pit-muted hidden sm:table-cell">${srv.duration}</td>
+                        <td class="py-4 px-5 text-right whitespace-nowrap">${priceCell}</td>
+                        <td class="py-4 px-4 text-center">
+                            <button type="button" onclick="toggleServiceInSimulator('${srv.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${isSelected ? 'bg-pit-amber text-pit-bg border-pit-amber' : 'bg-pit-bg hover:bg-pit-elevated text-white border-pit-border'}">
+                                ${isSelected ? '<i class="fa-solid fa-check mr-1"></i>Selecionado' : '+ Selecionar'}
                             </button>
                         </td>
                     </tr>
@@ -1119,14 +1437,14 @@
             container.innerHTML = activeServices.map(srv => {
                 const checked = state.simSelectedIds.has(srv.id) ? 'checked' : '';
                 const rightPrice = srv.sobConsulta
-                    ? `<span class="text-[10px] font-bold text-pit-amber shrink-0">Sob consulta</span>`
+                    ? `<span class="text-[11px] font-bold text-pit-amber shrink-0">Sob consulta</span>`
                     : `<span class="text-xs font-bold text-white shrink-0">${formatCurrency(srv.price)}</span>`;
 
                 return `
-                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-pit-bg border border-pit-border hover:border-pit-emerald/50 cursor-pointer transition-colors">
-                        <div class="flex items-center gap-2 pr-2">
-                            <input type="checkbox" ${checked} onchange="toggleServiceInSimulator('${srv.id}')" class="w-3.5 h-3.5 rounded accent-pit-emerald shrink-0">
-                            <span class="text-xs text-pit-text leading-tight">${srv.name}</span>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-pit-bg border border-pit-border hover:border-pit-amber/50 cursor-pointer transition-colors">
+                        <div class="flex items-center gap-2.5 pr-2">
+                            <input type="checkbox" value="${srv.id}" ${checked} onchange="toggleServiceInSimulator('${srv.id}')" class="w-4 h-4 rounded accent-pit-amber shrink-0">
+                            <span class="text-xs text-pit-text leading-snug">${srv.name}</span>
                         </div>
                         ${rightPrice}
                     </label>
@@ -1144,21 +1462,32 @@
             state.services.forEach(srv => {
                 if (srv.active && state.simSelectedIds.has(srv.id)) {
                     selectedCount++;
-                    if (srv.sobConsulta) hasConsultService = true;
-                    else subtotal += Number(srv.price || 0);
+                    if (srv.sobConsulta) {
+                        hasConsultService = true;
+                    } else {
+                        subtotal += Number(srv.price || 0);
+                    }
                 }
             });
 
-            const zoneObj = state.zones.find(z => z.id === document.getElementById('sim-zone-select').value);
+            const zoneSelect = document.getElementById('sim-zone-select');
+            const zoneObj = state.zones.find(z => z.id === zoneSelect.value);
             const zoneIsConsult = zoneObj ? Boolean(zoneObj.sobConsulta) : false;
             const zoneFee = (zoneObj && !zoneIsConsult) ? Number(zoneObj.fee || 0) : 0;
 
+            // Atualizar Subtotal
             const subtotalEl = document.getElementById('sim-subtotal-display');
-            if (selectedCount === 0) subtotalEl.textContent = '0,00 €';
-            else if (subtotal === 0 && hasConsultService) subtotalEl.textContent = 'Sob consulta';
-            else if (hasConsultService) subtotalEl.textContent = `${formatCurrency(subtotal)} + sob consulta`;
-            else subtotalEl.textContent = formatCurrency(subtotal);
+            if (selectedCount === 0) {
+                subtotalEl.textContent = '0,00 €';
+            } else if (subtotal === 0 && hasConsultService) {
+                subtotalEl.textContent = 'Sob consulta';
+            } else if (hasConsultService) {
+                subtotalEl.textContent = `${formatCurrency(subtotal)} + sob consulta`;
+            } else {
+                subtotalEl.textContent = formatCurrency(subtotal);
+            }
 
+            // Atualizar Deslocação
             const feeEl = document.getElementById('sim-fee-display');
             if (zoneIsConsult) {
                 feeEl.textContent = 'Sob consulta';
@@ -1171,13 +1500,18 @@
                 feeEl.className = 'text-sky-400 font-semibold';
             }
 
+            // Atualizar Total Final
             const totalEl = document.getElementById('sim-total-display');
             const consultNote = document.getElementById('sim-consult-note');
             const grandTotal = subtotal + zoneFee;
 
             if (hasConsultService || zoneIsConsult) {
                 consultNote.classList.remove('hidden');
-                totalEl.textContent = grandTotal > 0 ? `${formatCurrency(grandTotal)} + sob consulta` : 'Sob consulta';
+                if (grandTotal > 0) {
+                    totalEl.textContent = `${formatCurrency(grandTotal)} + sob consulta`;
+                } else {
+                    totalEl.textContent = 'Sob consulta';
+                }
             } else {
                 consultNote.classList.add('hidden');
                 totalEl.textContent = formatCurrency(grandTotal);
@@ -1194,51 +1528,714 @@
                 return `<option value="${srv.name} (${tag})">${srv.name} — ${tag}</option>`;
             }).join('') + `<option value="Orçamento Personalizado (Simulador)">Orçamento Personalizado (Simulador)</option>`;
 
-            if (prevVal && Array.from(serviceSelect.options).some(o => o.value === prevVal)) serviceSelect.value = prevVal;
+            if (prevVal && Array.from(serviceSelect.options).some(o => o.value === prevVal)) {
+                serviceSelect.value = prevVal;
+            }
         }
 
         function updateOrdersBadges() {
             const pendingCount = state.orders.filter(o => o.status === 'Pendente').length;
             const navBadge = document.getElementById('nav-orders-badge');
+            const mobileDot = document.getElementById('mobile-orders-dot');
             const adminCount = document.getElementById('admin-orders-count');
+
             if (adminCount) adminCount.textContent = state.orders.length;
 
             if (pendingCount > 0) {
                 navBadge.textContent = pendingCount;
                 navBadge.classList.remove('hidden');
+                mobileDot.classList.remove('hidden');
             } else {
                 navBadge.classList.add('hidden');
+                mobileDot.classList.add('hidden');
             }
         }
+
+        // =========================================================================
+        // 3. INTERAÇÕES DE NAVEGAÇÃO, FILTROS E TRANSFERÊNCIA PARA CONTACTO
+        // =========================================================================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
 
         document.querySelectorAll('.cat-pill').forEach(btn => {
             btn.addEventListener('click', () => {
                 state.selectedCategory = btn.getAttribute('data-category');
                 document.querySelectorAll('.cat-pill').forEach(p => {
                     const isMatch = p === btn;
-                    p.className = isMatch
-                        ? 'cat-pill active px-3 py-1.5 rounded-xl text-xs font-bold bg-pit-amber text-pit-bg transition-all'
-                        : 'cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-pit-surface text-pit-muted hover:text-white border border-pit-border transition-all';
+                    p.classList.toggle('active', isMatch);
+                    p.classList.toggle('bg-pit-amber', isMatch);
+                    p.classList.toggle('text-pit-bg', isMatch);
+                    p.classList.toggle('font-bold', isMatch);
+                    p.classList.toggle('bg-pit-surface', !isMatch);
+                    p.classList.toggle('text-pit-muted', !isMatch);
                 });
                 renderPricingTable();
             });
         });
 
         function toggleServiceInSimulator(serviceId) {
-            if (state.simSelectedIds.has(serviceId)) state.simSelectedIds.delete(serviceId);
-            else state.simSelectedIds.add(serviceId);
+            if (state.simSelectedIds.has(serviceId)) {
+                state.simSelectedIds.delete(serviceId);
+            } else {
+                state.simSelectedIds.add(serviceId);
+            }
             renderPricingTable();
             renderSimulatorChecklist();
         }
 
-        function focusSimulatorAfterJump() {
-            setTimeout(() => {
-                const box = document.getElementById('simulator-box');
-                if (box) {
-                    box.classList.add('ring-2', 'ring-pit-emerald');
-                    setTimeout(() => box.classList.remove('ring-2', 'ring-pit-emerald'), 1200);
-                }
-            }, 350);
+        function quickRequestService(serviceId) {
+            const srv = state.services.find(s => s.id === serviceId);
+            if (!srv) return;
+            const tag = srv.sobConsulta ? 'Sob consulta' : formatCurrency(srv.price);
+            const serviceSelect = document.getElementById('req-service');
+            serviceSelect.value = `${srv.name} (${tag})`;
+
+            resetContactForm();
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('req-name').focus(), 500);
         }
 
-        function transferSimulatorToContact()
+        function transferSimulatorToContact() {
+            const zoneSelect = document.getElementById('sim-zone-select');
+            const zoneObj = state.zones.find(z => z.id === zoneSelect.value);
+            const totalText = document.getElementById('sim-total-display').textContent;
+
+            const chosen = state.services
+                .filter(s => s.active && state.simSelectedIds.has(s.id))
+                .map(s => `${s.name} (${s.sobConsulta ? 'Sob consulta' : formatCurrency(s.price)})`);
+
+            resetContactForm();
+
+            if (zoneObj) {
+                document.getElementById('req-zone').value = zoneObj.name;
+            }
+            document.getElementById('req-service').value = 'Orçamento Personalizado (Simulador)';
+
+            const notesEl = document.getElementById('req-notes');
+            notesEl.value = chosen.length > 0
+                ? `Simulação (${totalText}): ${chosen.join('; ')}. Localização exata: `
+                : `Pedido em ${zoneObj ? zoneObj.name : ''}. Localização exata: `;
+
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => notesEl.focus(), 500);
+        }
+
+        // =========================================================================
+        // 4. SUBMISSÃO DO PEDIDO — EXCLUSIVAMENTE POR WHATSAPP (SEM E-MAIL)
+        // =========================================================================
+        function submitWhatsAppRequest(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('req-name').value.trim();
+            const phone = document.getElementById('req-phone').value.trim();
+            const vehicle = document.getElementById('req-vehicle').value.trim();
+            const zone = document.getElementById('req-zone').value;
+            const service = document.getElementById('req-service').value;
+            const notes = document.getElementById('req-notes').value.trim();
+
+            const refCode = 'PSE-' + Math.floor(1000 + Math.random() * 9000);
+            const timestamp = new Date().toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' });
+
+            const messageLines = [
+                `🚨 *PEDIDO DE ASSISTÊNCIA — PITSTOPEXPRESS*`,
+                `🔖 *Referência:* #${refCode} (${timestamp})`,
+                `────────────────────────────`,
+                `👤 *Cliente:* ${name}`,
+                `📞 *Telemóvel:* ${phone}`,
+                `🚗 *Viatura / Matrícula:* ${vehicle}`,
+                `📍 *Localidade:* ${zone}`,
+                `🔧 *Serviço:* ${service}`,
+                `📝 *Localização / Observações:*`,
+                `${notes}`,
+                `────────────────────────────`,
+                `Enviado via Website PITSTOPEXPRESS`
+            ];
+
+            const plainMessage = messageLines.join('\n');
+            const cleanWaNumber = String(state.settings.whatsapp || '').replace(/\D/g, '');
+            const waUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(plainMessage)}`;
+
+            // Guardar no histórico do Painel Admin
+            state.orders.unshift({
+                id: refCode,
+                date: timestamp,
+                name,
+                phone,
+                vehicle,
+                zone,
+                service,
+                notes,
+                status: 'Pendente',
+                waUrl
+            });
+            saveState();
+            updateOrdersBadges();
+
+            // Atualizar cartão de confirmação
+            state.lastMessageText = plainMessage.replace(/\*/g, '');
+            document.getElementById('conf-ref-badge').textContent = `#${refCode}`;
+            document.getElementById('conf-reopen-wa-btn').href = waUrl;
+            document.getElementById('conf-message-preview').textContent = state.lastMessageText;
+
+            document.getElementById('whatsapp-request-form').classList.add('hidden');
+            document.getElementById('whatsapp-confirmation-card').classList.remove('hidden');
+
+            // Abrir WhatsApp diretamente
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Pedido registado e encaminhado para o WhatsApp!');
+        }
+
+        function copyRequestSummary() {
+            const btn = document.getElementById('conf-copy-btn');
+            const temp = document.createElement('textarea');
+            temp.value = state.lastMessageText;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+
+            try {
+                document.execCommand('copy');
+                btn.innerHTML = '<i class="fa-solid fa-check text-pit-emerald"></i><span>Copiado!</span>';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-regular fa-copy text-pit-amber"></i><span>Copiar Resumo do Pedido</span>';
+                }, 2200);
+            } catch (e) {
+                // Ignorar
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        function resetContactForm() {
+            document.getElementById('whatsapp-request-form').reset();
+            document.getElementById('whatsapp-confirmation-card').classList.add('hidden');
+            document.getElementById('whatsapp-request-form').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 5. PAINEL DE CONTROLO ADMINISTRATIVO (BACKOFFICE)
+        // =========================================================================
+        function openAdminPortal() {
+            if (state.isAuthenticated) {
+                openAdminDashboard();
+            } else {
+                const modal = document.getElementById('admin-login-modal');
+                const input = document.getElementById('admin-pin-field');
+                document.getElementById('admin-login-error').classList.add('hidden');
+                input.value = '';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleAdminPinVisibility() {
+            const field = document.getElementById('admin-pin-field');
+            const eye = document.getElementById('admin-pin-eye');
+            if (field.type === 'password') {
+                field.type = 'text';
+                eye.className = 'fa-regular fa-eye-slash';
+            } else {
+                field.type = 'password';
+                eye.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const pin = document.getElementById('admin-pin-field').value.trim();
+            if (pin === state.adminPin) {
+                state.isAuthenticated = true;
+                closeAdminLoginModal();
+                openAdminDashboard();
+                showToast('Sessão iniciada no Painel de Controlo.');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            state.isAuthenticated = false;
+            closeAdminDashboard();
+            showToast('Sessão terminada.');
+        }
+
+        function openAdminDashboard() {
+            const modal = document.getElementById('admin-dashboard-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            renderAdminServicesTable();
+            renderAdminContactsForm();
+            renderAdminOrdersList();
+            switchAdminTab('services');
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            renderPublicSite();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tabName;
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('border-pit-amber', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-pit-surface', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-pit-muted', !active);
+            });
+
+            document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+            const target = document.getElementById(`tab-content-${tabName}`);
+            if (target) target.classList.remove('hidden');
+        }
+
+        // --- TAB 1: Gestão de Serviços & Preços ---
+        function renderAdminServicesTable() {
+            const tbody = document.getElementById('admin-services-tbody');
+            tbody.innerHTML = state.services.map(srv => {
+                const isConsult = Boolean(srv.sobConsulta);
+                return `
+                    <tr class="hover:bg-pit-surface/60 transition-colors">
+                        <td class="py-3 px-4">
+                            <button type="button" onclick="toggleServiceVisibility('${srv.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${srv.active ? 'bg-pit-emerald/15 text-pit-emerald border border-pit-emerald/30' : 'bg-pit-surface text-pit-muted border border-pit-border'}">
+                                ${srv.active ? 'Ativo' : 'Oculto'}
+                            </button>
+                        </td>
+                        <td class="py-3 px-4">
+                            <p class="font-bold text-white">${srv.name}</p>
+                            <p class="text-[11px] text-pit-muted">${srv.desc}</p>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-1 rounded-md bg-pit-surface border border-pit-border text-[11px] text-pit-text">${srv.category}</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" step="0.50" min="0" value="${Number(srv.price || 0).toFixed(2)}" ${isConsult ? 'disabled' : ''} onchange="inlineUpdatePrice('${srv.id}', this.value)" class="w-24 px-2.5 py-1.5 rounded-lg bg-pit-surface border border-pit-border text-pit-amber font-bold text-xs text-right focus:outline-none focus:border-pit-amber disabled:opacity-35">
+                                <span class="text-pit-muted">€</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <label class="inline-flex items-center justify-center cursor-pointer">
+                                <input type="checkbox" ${isConsult ? 'checked' : ''} onchange="inlineToggleSobConsulta('${srv.id}', this.checked)" class="w-4 h-4 rounded accent-pit-amber">
+                            </label>
+                        </td>
+                        <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            <button type="button" onclick="openServiceEditor('${srv.id}')" class="p-2 rounded-lg bg-pit-surface hover:bg-sky-500/20 border border-pit-border text-sky-400 transition-colors" title="Editar">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deleteServiceItem('${srv.id}')" class="p-2 rounded-lg bg-pit-surface hover:bg-rose-500/20 border border-pit-border text-rose-400 transition-colors" title="Eliminar">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function inlineUpdatePrice(id, val) {
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 0) return;
+            const srv = state.services.find(s => s.id === id);
+            if (srv) {
+                srv.price = num;
+                saveState();
+                renderPublicSite();
+                showToast(`Preço atualizado para ${formatCurrency(num)}.`);
+            }
+        }
+
+        function inlineToggleSobConsulta(id, checked) {
+            const srv = state.services.find(s => s.id === id);
+            if (srv) {
+                srv.sobConsulta = checked;
+                saveState();
+                renderAdminServicesTable();
+                renderPublicSite();
+                showToast(checked ? 'Definido como "Sob consulta".' : 'Preço numérico reativado.');
+            }
+        }
+
+        function toggleServiceVisibility(id) {
+            const srv = state.services.find(s => s.id === id);
+            if (srv) {
+                srv.active = !srv.active;
+                saveState();
+                renderAdminServicesTable();
+                renderPublicSite();
+                showToast(srv.active ? 'Serviço visível no site.' : 'Serviço ocultado.');
+            }
+        }
+
+        function toggleServiceFormConsultState() {
+            const isConsult = document.getElementById('srv-form-consult').checked;
+            const priceInput = document.getElementById('srv-form-price');
+            priceInput.disabled = isConsult;
+            priceInput.required = !isConsult;
+        }
+
+        function openServiceEditor(id = null) {
+            const panel = document.getElementById('service-editor-panel');
+            const heading = document.getElementById('service-editor-heading');
+
+            if (id) {
+                const srv = state.services.find(s => s.id === id);
+                if (!srv) return;
+                heading.innerHTML = '<i class="fa-solid fa-pen-to-square text-pit-amber"></i><span>Editar Serviço</span>';
+                document.getElementById('srv-form-id').value = srv.id;
+                document.getElementById('srv-form-name').value = srv.name;
+                document.getElementById('srv-form-category').value = srv.category;
+                document.getElementById('srv-form-price').value = Number(srv.price || 0).toFixed(2);
+                document.getElementById('srv-form-consult').checked = Boolean(srv.sobConsulta);
+                document.getElementById('srv-form-desc').value = srv.desc;
+                document.getElementById('srv-form-duration').value = srv.duration;
+                document.getElementById('srv-form-badge').value = srv.badge || '';
+                document.getElementById('srv-form-active').checked = srv.active;
+            } else {
+                heading.innerHTML = '<i class="fa-solid fa-plus-circle text-pit-amber"></i><span>Adicionar Novo Serviço</span>';
+                document.getElementById('srv-form-id').value = '';
+                document.getElementById('srv-form-name').value = '';
+                document.getElementById('srv-form-category').value = 'Manutenção';
+                document.getElementById('srv-form-price').value = '';
+                document.getElementById('srv-form-consult').checked = false;
+                document.getElementById('srv-form-desc').value = '';
+                document.getElementById('srv-form-duration').value = '30 min';
+                document.getElementById('srv-form-badge').value = '';
+                document.getElementById('srv-form-active').checked = true;
+            }
+
+            toggleServiceFormConsultState();
+            panel.classList.remove('hidden');
+            document.getElementById('srv-form-name').focus();
+        }
+
+        function closeServiceEditor() {
+            document.getElementById('service-editor-panel').classList.add('hidden');
+        }
+
+        function saveServiceForm(event) {
+            event.preventDefault();
+            const id = document.getElementById('srv-form-id').value;
+            const name = document.getElementById('srv-form-name').value.trim();
+            const category = document.getElementById('srv-form-category').value;
+            const sobConsulta = document.getElementById('srv-form-consult').checked;
+            const price = sobConsulta ? 0 : (parseFloat(document.getElementById('srv-form-price').value) || 0);
+            const desc = document.getElementById('srv-form-desc').value.trim();
+            const duration = document.getElementById('srv-form-duration').value.trim() || '30 min';
+            const badge = document.getElementById('srv-form-badge').value.trim();
+            const active = document.getElementById('srv-form-active').checked;
+
+            if (id) {
+                const idx = state.services.findIndex(s => s.id === id);
+                if (idx !== -1) {
+                    state.services[idx] = { ...state.services[idx], name, category, price, sobConsulta, desc, duration, badge, active };
+                }
+                showToast('Serviço atualizado!');
+            } else {
+                state.services.push({
+                    id: 'srv-' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    sobConsulta,
+                    desc,
+                    duration,
+                    badge,
+                    active
+                });
+                showToast('Novo serviço adicionado!');
+            }
+
+            saveState();
+            closeServiceEditor();
+            renderAdminServicesTable();
+            renderPublicSite();
+        }
+
+        function deleteServiceItem(id) {
+            state.services = state.services.filter(s => s.id !== id);
+            state.simSelectedIds.delete(id);
+            saveState();
+            renderAdminServicesTable();
+            renderPublicSite();
+            showToast('Serviço eliminado.');
+        }
+
+        function applyBulkAdjustment(direction) {
+            const pct = parseFloat(document.getElementById('bulk-adjust-percent').value);
+            if (isNaN(pct) || pct <= 0) return;
+
+            const factor = 1 + (direction * (pct / 100));
+            state.services.forEach(s => {
+                if (!s.sobConsulta) {
+                    s.price = Math.max(0, Math.round(s.price * factor * 2) / 2);
+                }
+            });
+
+            saveState();
+            renderAdminServicesTable();
+            renderPublicSite();
+            showToast(`Reajuste de ${direction > 0 ? '+' : '-'}${pct}% aplicado!`);
+        }
+
+        function resetServicesDefaults() {
+            state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+            saveState();
+            renderAdminServicesTable();
+            renderPublicSite();
+            showToast('Serviços repostos para os valores padrão.');
+        }
+
+        // --- TAB 2: Contactos & Zonas ---
+        function renderAdminContactsForm() {
+            document.getElementById('cfg-whatsapp').value = state.settings.whatsapp;
+            document.getElementById('cfg-phone').value = state.settings.phone;
+            document.getElementById('cfg-arrival').value = state.settings.arrivalTime;
+            document.getElementById('cfg-hours').value = state.settings.hours;
+
+            const zonesContainer = document.getElementById('admin-zones-list');
+            zonesContainer.innerHTML = state.zones.map(z => `
+                <div class="p-3.5 rounded-xl bg-pit-surface border border-pit-border space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="z-active-${z.id}" ${z.active ? 'checked' : ''} class="w-4 h-4 rounded accent-pit-amber">
+                            <span class="font-bold text-white text-xs">${z.name}</span>
+                        </label>
+
+                        <div class="flex items-center gap-3">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-pit-amber font-semibold">
+                                <input type="checkbox" id="z-consult-${z.id}" ${z.sobConsulta ? 'checked' : ''} onchange="document.getElementById('z-fee-${z.id}').disabled = this.checked" class="w-3.5 h-3.5 rounded accent-pit-amber">
+                                <span>Sob consulta</span>
+                            </label>
+                            <div class="flex items-center gap-1">
+                                <span class="text-[11px] text-pit-muted">Taxa:</span>
+                                <input type="number" id="z-fee-${z.id}" step="1" min="0" value="${Number(z.fee || 0)}" ${z.sobConsulta ? 'disabled' : ''} class="w-16 px-2 py-1 rounded-lg bg-pit-bg border border-pit-border text-white font-bold text-xs text-right focus:outline-none focus:border-pit-amber disabled:opacity-35">
+                                <span class="text-xs text-pit-muted">€</span>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="text" id="z-note-${z.id}" value="${z.note}" placeholder="Descrição da cobertura..." class="w-full px-3 py-1.5 rounded-lg bg-pit-bg border border-pit-border text-pit-muted text-[11px] focus:text-white focus:outline-none focus:border-pit-amber">
+                </div>
+            `).join('');
+        }
+
+        function saveContactsAndZones(event) {
+            event.preventDefault();
+            state.settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+            state.settings.phone = document.getElementById('cfg-phone').value.trim();
+            state.settings.arrivalTime = document.getElementById('cfg-arrival').value.trim() || '30 min';
+            state.settings.hours = document.getElementById('cfg-hours').value.trim();
+
+            state.zones.forEach(z => {
+                const activeEl = document.getElementById(`z-active-${z.id}`);
+                const consultEl = document.getElementById(`z-consult-${z.id}`);
+                const feeEl = document.getElementById(`z-fee-${z.id}`);
+                const noteEl = document.getElementById(`z-note-${z.id}`);
+
+                if (activeEl) z.active = activeEl.checked;
+                if (consultEl) z.sobConsulta = consultEl.checked;
+                if (feeEl) z.fee = Math.max(0, parseFloat(feeEl.value) || 0);
+                if (noteEl) z.note = noteEl.value.trim();
+            });
+
+            if (!state.zones.some(z => z.active)) {
+                state.zones[0].active = true;
+            }
+
+            saveState();
+            renderPublicSite();
+            renderAdminContactsForm();
+            showToast('Contactos e zonas atualizados com sucesso!');
+        }
+
+        // --- TAB 3: Pedidos Recebidos ---
+        function renderAdminOrdersList() {
+            const container = document.getElementById('admin-orders-container');
+            if (state.orders.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 rounded-2xl bg-pit-bg border border-pit-border text-center space-y-2">
+                        <i class="fa-regular fa-folder-open text-3xl text-pit-muted"></i>
+                        <p class="text-sm font-bold text-white">Ainda não existem pedidos registados.</p>
+                        <p class="text-xs text-pit-muted">Os pedidos submetidos na secção Contacto aparecerão aqui automaticamente.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.orders.map(order => {
+                const badgeColors = {
+                    'Pendente': 'bg-pit-amber/15 text-pit-amber border-pit-amber/30',
+                    'Em Curso': 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+                    'Concluído': 'bg-pit-emerald/15 text-pit-emerald border-pit-emerald/30'
+                };
+                const style = badgeColors[order.status] || badgeColors['Pendente'];
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-pit-bg border border-pit-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-extrabold text-pit-amber">#${order.id}</span>
+                                <span class="text-xs text-pit-muted">${order.date}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${style}">${order.status}</span>
+                            </div>
+                            <p class="font-bold text-white text-sm">${order.name} • <span class="text-pit-muted font-normal">${order.phone}</span></p>
+                            <p class="text-xs text-pit-text"><strong class="text-pit-amber">${order.zone}</strong> — ${order.service} • <span class="font-mono text-pit-muted">${order.vehicle}</span></p>
+                            <p class="text-xs text-pit-muted italic">"${order.notes}"</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <select onchange="changeOrderStatus('${order.id}', this.value)" class="px-3 py-2 rounded-xl bg-pit-surface border border-pit-border text-xs font-bold text-white focus:outline-none focus:border-pit-amber">
+                                <option value="Pendente" ${order.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                                <option value="Em Curso" ${order.status === 'Em Curso' ? 'selected' : ''}>Em Curso</option>
+                                <option value="Concluído" ${order.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+                            </select>
+                            <a href="${order.waUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-pit-emerald hover:bg-pit-emeraldHover text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Responder</span>
+                            </a>
+                            <button type="button" onclick="deleteSingleOrder('${order.id}')" class="p-2 rounded-xl bg-pit-surface hover:bg-rose-500/20 border border-pit-border text-rose-400 transition-colors" title="Apagar pedido">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function changeOrderStatus(id, newStatus) {
+            const order = state.orders.find(o => o.id === id);
+            if (order) {
+                order.status = newStatus;
+                saveState();
+                renderAdminOrdersList();
+                updateOrdersBadges();
+                showToast(`Estado do pedido #${id} alterado para "${newStatus}".`);
+            }
+        }
+
+        function deleteSingleOrder(id) {
+            state.orders = state.orders.filter(o => o.id !== id);
+            saveState();
+            renderAdminOrdersList();
+            updateOrdersBadges();
+            showToast('Pedido eliminado.');
+        }
+
+        function clearOrdersHistory() {
+            state.orders = [];
+            saveState();
+            renderAdminOrdersList();
+            updateOrdersBadges();
+            showToast('Histórico de pedidos limpo.');
+        }
+
+        // --- TAB 4: Segurança & Backup ---
+        function updateAdminPin(event) {
+            event.preventDefault();
+            const p1 = document.getElementById('pin-new-input').value.trim();
+            const p2 = document.getElementById('pin-confirm-input').value.trim();
+
+            if (p1.length < 4) {
+                showToast('O PIN deve ter pelo menos 4 caracteres.', true);
+                return;
+            }
+            if (p1 !== p2) {
+                showToast('Os PINs introduzidos não coincidem.', true);
+                return;
+            }
+
+            state.adminPin = p1;
+            saveState();
+            document.getElementById('pin-new-input').value = '';
+            document.getElementById('pin-confirm-input').value = '';
+            showToast('PIN de acesso atualizado com sucesso!');
+        }
+
+        function exportJsonBackup() {
+            const backup = {
+                brand: 'PITSTOPEXPRESS',
+                exportedAt: new Date().toISOString(),
+                services: state.services,
+                zones: state.zones,
+                settings: state.settings,
+                orders: state.orders
+            };
+
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pitstopexpress-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Ficheiro de backup exportado!');
+        }
+
+        function importJsonBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.services)) state.services = data.services;
+                    if (Array.isArray(data.zones)) state.zones = data.zones;
+                    if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+                    if (Array.isArray(data.orders)) state.orders = data.orders;
+
+                    saveState();
+                    renderAdminServicesTable();
+                    renderAdminContactsForm();
+                    renderAdminOrdersList();
+                    renderPublicSite();
+                    showToast('Backup importado e restaurado!');
+                } catch (err) {
+                    showToast('Ficheiro JSON inválido.', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function factoryResetAll() {
+            state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+            state.zones = JSON.parse(JSON.stringify(DEFAULT_ZONES));
+            state.settings = { ...DEFAULT_SETTINGS };
+            state.orders = [];
+            state.adminPin = 'admin1234';
+            saveState();
+            renderAdminServicesTable();
+            renderAdminContactsForm();
+            renderAdminOrdersList();
+            renderPublicSite();
+            showToast('Todos os dados foram repostos para os valores de fábrica.');
+        }
+
+        // =========================================================================
+        // 6. INICIALIZAÇÃO
+        // =========================================================================
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+        loadState();
+        renderPublicSite();
+    </script>
+</body>
+</html>
