@@ -143,7 +143,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pit-surface border border-pit-border text-xs font-semibold text-pit-amber">
                         <span class="w-2 h-2 rounded-full bg-pit-emerald animate-pulse"></span>
-                        <span>Assistência de Emergência 24/7 • Chegada Média <span id="hero-arrival-display">30 min</span></span>
+                        <span>Assistência de Emergência 24/7 • Chegada Média <span id="hero-arrival-display">30-50 min</span></span>
                     </div>
 
                     <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight">
@@ -497,8 +497,8 @@
                                 </div>
                                 <div>
                                     <p class="text-xs text-pit-muted">WhatsApp Central & Urgências</p>
-                                    <p id="contact-whatsapp-display" class="font-bold text-lg text-white">+351 960 000 000</p>
-                                    <p id="contact-phone-display" class="text-xs text-pit-emerald mt-0.5">Linha Direta: +351 275 000 911</p>
+                                    <p id="contact-whatsapp-display" class="font-bold text-lg text-white">+351 931 461 514</p>
+                                    <p id="contact-phone-display" class="text-xs text-pit-emerald mt-0.5">Linha Direta: +351 931 461 514</p>
                                 </div>
                             </div>
 
@@ -509,7 +509,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs text-pit-muted">Horário de Funcionamento</p>
-                                    <p id="contact-hours-display" class="font-semibold text-sm text-white mt-0.5">Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7</p>
+                                    <p id="contact-hours-display" class="font-semibold text-sm text-white mt-0.5">Seg. a Sex.: 18:00 – 00:00 / Sáb a Dom.: 09:00 – 00:00 | Urgências 24/7</p>
                                 </div>
                             </div>
 
@@ -684,7 +684,7 @@
                 </div>
 
                 <div class="p-3 rounded-xl bg-pit-bg border border-pit-border flex items-center justify-between text-[11px] text-pit-muted">
-                    <span><i class="fa-solid fa-key text-pit-amber mr-1.5"></i>PIN inicial: <strong class="text-white font-mono">admin1234</strong></span>
+                    <span><i class="fa-solid fa-key text-pit-amber mr-1.5"></i>PIN: <strong class="text-white font-mono">----</strong></span>
                     <span class="text-pit-emerald">Alterável no painel</span>
                 </div>
 
@@ -896,17 +896,17 @@
 
                                 <div>
                                     <label class="block text-xs font-semibold text-pit-muted mb-1">Telefone de Exibição *</label>
-                                    <input type="text" id="cfg-phone" required placeholder="+351 275 000 911" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
+                                    <input type="text" id="cfg-phone" required placeholder="+351 931 461 514" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
 
                                 <div>
                                     <label class="block text-xs font-semibold text-pit-muted mb-1">Tempo Médio de Chegada</label>
-                                    <input type="text" id="cfg-arrival" placeholder="Ex: 30 min" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
+                                    <input type="text" id="cfg-arrival" placeholder="Ex: 30-50 min" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
 
                                 <div>
                                     <label class="block text-xs font-semibold text-pit-muted mb-1">Horário de Funcionamento</label>
-                                    <input type="text" id="cfg-hours" placeholder="Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
+                                    <input type="text" id="cfg-hours" placeholder="Seg. a Sex.: 18:00 – 00:00 / Sáb a Dom.: 09:00 – 00:00| Urgências 24/7" class="w-full px-3.5 py-2.5 rounded-xl bg-pit-surface border border-pit-border text-white text-xs focus:outline-none focus:border-pit-amber">
                                 </div>
                             </div>
 
@@ -1034,12 +1034,12 @@
         const DEFAULT_SERVICES = [
             {
                 id: 'srv-oleo-5w30',
-                name: 'Troca de óleo e filtro (5W30 / 5W40 Sintético)',
-                desc: 'Óleo 100% sintético certificado, filtro novo, verificação de níveis e reset de revisão.',
+                name: 'Troca de Óleo + Filtro (Essencial)',
+                desc: 'Inclui óleo indicado, filtro de óleo, inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
                 duration: '45 min',
-                price: 75.00,
-                sobConsulta: false,
+                price: ,
+                sobConsulta: true,
                 badge: 'Mais Pedido',
                 active: true,
                 coreIcon: 'fa-oil-can',
@@ -1047,12 +1047,12 @@
             },
             {
                 id: 'srv-oleo-10w40',
-                name: 'Troca de óleo e filtro (10W40 Semi-Sintético)',
-                desc: 'Inclui até 4L de óleo semi-sintético, filtro de óleo novo e inspeção visual.',
+                name: 'Revisão Geral Óleo + Todos os Filtros (Premium)',
+                desc: 'Inclui óleo indicado + filtros de Óleo, Combustível, Ar e Habitáculo + inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
-                duration: '40 min',
-                price: 58.00,
-                sobConsulta: false,
+                duration: '50 min',
+                price: ,
+                sobConsulta: true,
                 badge: '',
                 active: true
             },
@@ -1067,7 +1067,7 @@
                 badge: 'Urgência 24/7',
                 active: true,
                 coreIcon: 'fa-car-battery',
-                coreTitle: 'Socorro bateria'
+                coreTitle: 'Socorro de bateria'
             },
             {
                 id: 'srv-bateria-substituicao',
@@ -1075,8 +1075,8 @@
                 desc: 'Fornecimento e montagem de bateria nova com garantia + recolha da usada.',
                 category: 'Emergência',
                 duration: '25 min',
-                price: 95.00,
-                sobConsulta: false,
+                price: ,
+                sobConsulta: true,
                 badge: '',
                 active: true
             },
@@ -1095,27 +1095,16 @@
             },
             {
                 id: 'srv-travoes-pastilhas',
-                name: 'Trabalhos em freios — Substituição de pastilhas',
-                desc: 'Troca de pastilhas de travão (eixo dianteiro ou traseiro), limpeza e verificação.',
+                name: 'Trabalhos em Travões — Substituição de Pastilhas e Discos',
+                desc: 'Troca de pastilhas de travão e disco (eixo dianteiro ou traseiro), limpeza e verificação de líquido.',
                 category: 'Travagem',
-                duration: '50 min',
-                price: 65.00,
-                sobConsulta: false,
+                duration: '75 min',
+                price: ,
+                sobConsulta: true,
                 badge: '',
                 active: true,
                 coreIcon: 'fa-circle-stop',
-                coreTitle: 'Trabalhos em freios'
-            },
-            {
-                id: 'srv-travoes-discos',
-                name: 'Substituição de discos e pastilhas de travão',
-                desc: 'Kit completo de discos e pastilhas homologados com verificação do circuito.',
-                category: 'Travagem',
-                duration: '75 min',
-                price: 0,
-                sobConsulta: true,
-                badge: '',
-                active: true
+                coreTitle: 'Trabalhos em travões'
             }
         ];
 
@@ -1159,10 +1148,10 @@
         ];
 
         const DEFAULT_SETTINGS = {
-            whatsapp: '351960000000',
-            phone: '+351 275 000 911',
-            arrivalTime: '30 min',
-            hours: 'Seg. a Sáb.: 08:00 – 20:00 | Urgências 24/7'
+            whatsapp: '351931461514',
+            phone: '+351 931 461 514',
+            arrivalTime: '30-50 min',
+            hours: 'Seg. a Sex.: 18:00 – 00:00 / Sáb a Dom.: 09:00 – 00–00 | Urgências 24/7'
         };
 
         let state = {
