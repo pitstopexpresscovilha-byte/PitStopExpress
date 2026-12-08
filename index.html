@@ -1230,3 +1230,15 @@
             renderPricingTable();
             renderSimulatorChecklist();
         }
+
+        function focusSimulatorAfterJump() {
+            setTimeout(() => {
+                const box = document.getElementById('simulator-box');
+                if (box) {
+                    box.classList.add('ring-2', 'ring-pit-emerald');
+                    setTimeout(() => box.classList.remove('ring-2', 'ring-pit-emerald'), 1200);
+                }
+            }, 350);
+        }
+
+        function transferSimulatorToContact()
