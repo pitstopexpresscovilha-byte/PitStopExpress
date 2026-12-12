@@ -208,25 +208,6 @@
                 </div>
 
             </div>
-
-            <!-- Grelha Principal de Serviços Automotivos (Dinâmica) -->
-            <div class="mt-20 pt-16 border-t border-pit-border">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-pit-amber">Atuação Automotiva</span>
-                        <h2 class="font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
-                            Serviços Essenciais no Local
-                        </h2>
-                    </div>
-                    <p class="text-sm text-pit-muted max-w-md">
-                        Intervenções rápidas com peças certificadas e diagnóstico preciso onde a sua viatura estiver.
-                    </p>
-                </div>
-
-                <div id="core-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Renderizado dinamicamente via JS -->
-                </div>
-            </div>
         </div>
     </section>
 
@@ -1040,12 +1021,12 @@
             {
                 id: 'srv-revisao-geral',
                 name: 'Revisão Geral Óleo + Todos os Filtros',
-                desc: 'Óleo indicado + filtros de Óleo, Combustível, Ar e Habitáculo + inspeção visual, verificação de níveis e reset de revisão.',
+                desc: '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-pit-bg shadow-[0_0_14px_rgba(245,158,11,0.75)] ring-1 ring-amber-200/80 mr-1.5 align-middle"><i class="fa-solid fa-crown text-[10px]"></i>PREMIUM</span>Óleo indicado + filtros de Óleo, Combustível, Ar e Habitáculo + inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
                 duration: '45 min',
                 price: 0,
                 sobConsulta: true,
-                badge: 'Custo Benefício',
+                badge: '',
                 active: true,
                 coreIcon: 'fa-oil-can',
                 coreTitle: 'Troca de óleo'
@@ -1053,7 +1034,7 @@
             {
                 id: 'srv-oleo-filtro',
                 name: 'Troca de Óleo + Filtro',
-                desc: 'Inclui óleo indicado, filtro de óleo, inspeção visual, verificação de níveis e reset de revisão.',
+                desc: '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-emerald-300 via-pit-emerald to-teal-400 text-pit-bg shadow-[0_0_14px_rgba(16,185,129,0.75)] ring-1 ring-emerald-200/80 mr-1.5 align-middle"><i class="fa-solid fa-sparkles text-[10px]"></i>ESSENCIAL</span>Inclui óleo indicado, filtro de óleo, inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
                 duration: '40 min',
                 price: 0,
@@ -1272,8 +1253,7 @@
         function renderPublicSite() {
             renderSettingsUI();
             renderZonesUI();
-            renderCoreServicesGrid();
-            renderPricingTable();
+renderPricingTable();
             renderSimulatorChecklist();
             renderContactDropdowns();
             updateOrdersBadges();
@@ -1359,52 +1339,7 @@
                 reqZoneSelect.value = prevReqZone;
             }
         }
-
-        function renderCoreServicesGrid() {
-            const grid = document.getElementById('core-services-grid');
-            const activeServices = state.services.filter(s => s.active);
-
-            // Garantir os 4 serviços nucleares em destaque
-            const coreKeys = [
-                { match: 'oleo', title: 'Troca de óleo', icon: 'fa-oil-can', color: 'bg-pit-amber/15 text-pit-amber' },
-                { match: 'bateria', title: 'Socorro bateria', icon: 'fa-car-battery', color: 'bg-pit-emerald/15 text-pit-emerald' },
-                { match: 'pneu', title: 'Pneu furado', icon: 'fa-compact-disc', color: 'bg-sky-500/15 text-sky-400' },
-                { match: 'travoes', title: 'Trabalhos em freios', icon: 'fa-circle-stop', color: 'bg-rose-500/15 text-rose-400' }
-            ];
-
-            grid.innerHTML = coreKeys.map(item => {
-                const srv = activeServices.find(s => s.id.includes(item.match)) || activeServices[0];
-                if (!srv) return '';
-
-                const priceDisplay = srv.sobConsulta
-                    ? `<span class="px-2.5 py-1 rounded-lg bg-pit-amber/15 text-pit-amber text-xs font-bold">Sob consulta</span>`
-                    : `<span class="font-extrabold text-lg text-pit-amber">${formatCurrency(srv.price)}</span>`;
-
-                return `
-                    <article class="group bg-pit-surface border border-pit-border hover:border-pit-amber/60 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid ${item.icon} text-xl"></i>
-                                </div>
-                                <span class="text-xs text-pit-muted"><i class="fa-regular fa-clock mr-1"></i>${srv.duration}</span>
-                            </div>
-                            <h3 class="font-bold text-xl text-white mb-2">${item.title}</h3>
-                            <p class="text-sm text-pit-muted leading-relaxed mb-5">${srv.desc}</p>
-                        </div>
-
-                        <div class="pt-4 border-t border-pit-border flex items-center justify-between gap-2">
-                            <div>${priceDisplay}</div>
-                            <button type="button" onclick="quickRequestService('${srv.id}')" class="px-3.5 py-2 rounded-xl bg-pit-bg hover:bg-pit-amber text-white hover:text-pit-bg border border-pit-border hover:border-pit-amber text-xs font-bold transition-colors">
-                                Pedir Serviço
-                            </button>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function renderPricingTable() {
+function renderPricingTable() {
             const tbody = document.getElementById('pricing-table-body');
             const query = (document.getElementById('price-search-input').value || '').toLowerCase().trim();
             const cat = state.selectedCategory;
@@ -2286,3 +2221,5 @@
     </script>
 </body>
 </html>
+index.html
+A apresentar index.html.
