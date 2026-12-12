@@ -77,8 +77,8 @@
                 <!-- Links Desktop -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-pit-muted">
                     <a href="#inicio" class="nav-link hover:text-white transition-colors">Início</a>
-                    <a href="#missao" class="nav-link hover:text-white transition-colors">Missão</a>
-                    <a href="#visao" class="nav-link hover:text-white transition-colors">Visão</a>
+                    <a href="#missao" onclick="toggleMissionVision(true, 'missao')" class="nav-link hover:text-white transition-colors">Missão</a>
+                    <a href="#visao" onclick="toggleMissionVision(true, 'visao')" class="nav-link hover:text-white transition-colors">Visão</a>
                     <a href="#precos" class="nav-link hover:text-white transition-colors">Tabela de Preços</a>
                     <a href="#contacto" class="nav-link hover:text-white transition-colors">Contacto</a>
                 </nav>
@@ -112,8 +112,8 @@
         <!-- Menu Mobile Expansível -->
         <div id="mobile-menu" class="hidden lg:hidden bg-pit-surface border-b border-pit-border px-4 pt-3 pb-6 space-y-2">
             <a href="#inicio" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Início</a>
-            <a href="#missao" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Missão</a>
-            <a href="#visao" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Visão</a>
+            <a href="#missao" onclick="toggleMissionVision(true, 'missao')" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Missão</a>
+            <a href="#visao" onclick="toggleMissionVision(true, 'visao')" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Visão</a>
             <a href="#precos" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Tabela de Preços</a>
             <a href="#contacto" class="mobile-nav-item block px-4 py-3 rounded-xl text-base font-medium text-pit-text hover:bg-pit-elevated">Contacto</a>
             <div class="pt-2 flex flex-col gap-2">
@@ -230,11 +230,15 @@
         </div>
     </section>
 
+
+
+
     <!-- ===================================================================== -->
     <!-- SECÇÃO 2: MISSÃO                                                      -->
     <!-- ===================================================================== -->
-    <section id="missao" class="scroll-mt-24 py-20 bg-pit-surface/40 border-y border-pit-border">
+    <section id="missao" class="hidden scroll-mt-24 py-20 bg-pit-surface/40 border-y border-pit-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-end mb-4"><button type="button" onclick="toggleMissionVision(false)" class="px-3.5 py-2 rounded-xl bg-pit-bg hover:bg-pit-elevated border border-pit-border text-xs font-bold text-pit-muted hover:text-white transition-colors"><i class="fa-solid fa-eye-slash mr-1.5 text-pit-amber"></i>Ocultar Missão & Visão</button></div>
             <div class="max-w-3xl mb-12">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-pit-amber/15 text-pit-amber text-xs font-bold uppercase tracking-wider mb-4">
                     <i class="fa-solid fa-bullseye"></i>
@@ -283,10 +287,12 @@
         </div>
     </section>
 
+
+
     <!-- ===================================================================== -->
     <!-- SECÇÃO 3: VISÃO                                                       -->
     <!-- ===================================================================== -->
-    <section id="visao" class="scroll-mt-24 py-20">
+    <section id="visao" class="hidden scroll-mt-24 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-6 space-y-5">
@@ -633,8 +639,8 @@
 
                 <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-pit-muted">
                     <a href="#inicio" class="hover:text-white transition-colors">Início</a>
-                    <a href="#missao" class="hover:text-white transition-colors">Missão</a>
-                    <a href="#visao" class="hover:text-white transition-colors">Visão</a>
+                    <a href="#missao" onclick="toggleMissionVision(true, 'missao')" class="hover:text-white transition-colors">Missão</a>
+                    <a href="#visao" onclick="toggleMissionVision(true, 'visao')" class="hover:text-white transition-colors">Visão</a>
                     <a href="#precos" class="hover:text-white transition-colors">Tabela de Preços</a>
                     <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
                     <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 text-pit-amber hover:text-amber-300 font-bold transition-colors">
@@ -2257,6 +2263,26 @@
         document.getElementById('footer-year').textContent = new Date().getFullYear();
         loadState();
         renderPublicSite();
+
+        function toggleMissionVision(show = true, targetId = 'missao') {
+            const mSec = document.getElementById('missao');
+            const vSec = document.getElementById('visao');
+            if (!mSec || !vSec) return;
+
+            if (show) {
+                mSec.classList.remove('hidden');
+                vSec.classList.remove('hidden');
+                setTimeout(() => {
+                    const el = document.getElementById(targetId) || mSec;
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }, 40);
+            } else {
+                mSec.classList.add('hidden');
+                vSec.classList.add('hidden');
+                document.getElementById('precos').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
     </script>
 </body>
 </html>
