@@ -1021,6 +1021,7 @@
             {
                 id: 'srv-revisao-geral',
                 name: 'Revisão Geral Óleo + Todos os Filtros',
+                nameBadge: `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-pit-bg shadow-[0_0_14px_rgba(245,158,11,0.75)] ring-1 ring-amber-200/80 mr-2 align-middle shrink-0"><i class="fa-solid fa-crown text-[10px]"></i>PREMIUM</span>`,
                 desc: '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-pit-bg shadow-[0_0_14px_rgba(245,158,11,0.75)] ring-1 ring-amber-200/80 mr-1.5 align-middle"><i class="fa-solid fa-crown text-[10px]"></i>PREMIUM</span>Inclue óleo indicado + filtros de Óleo, Combustível, Ar e Habitáculo + inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
                 duration: '45 min',
@@ -1034,6 +1035,7 @@
             {
                 id: 'srv-oleo-filtro',
                 name: 'Troca de Óleo + Filtro',
+                nameBadge: `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-emerald-300 via-pit-emerald to-teal-400 text-pit-bg shadow-[0_0_14px_rgba(16,185,129,0.75)] ring-1 ring-emerald-200/80 mr-2 align-middle shrink-0"><i class="fa-solid fa-sparkles text-[10px]"></i>ESSENCIAL</span>`,
                 desc: '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-emerald-300 via-pit-emerald to-teal-400 text-pit-bg shadow-[0_0_14px_rgba(16,185,129,0.75)] ring-1 ring-emerald-200/80 mr-1.5 align-middle"><i class="fa-solid fa-sparkles text-[10px]"></i>ESSENCIAL</span>Inclue óleo indicado, filtro de óleo, inspeção visual, verificação de níveis e reset de revisão.',
                 category: 'Manutenção',
                 duration: '40 min',
@@ -1376,7 +1378,7 @@ function renderPricingTable() {
                 return `
                     <tr class="hover:bg-pit-elevated/40 transition-colors">
                         <td class="py-4 px-5">
-                            <p class="font-bold text-white">${srv.name}</p>
+                            <p class="font-bold text-white flex flex-wrap items-center gap-y-1">${srv.nameBadge || ''}<span>${srv.name}</span></p>
                             <p class="text-xs text-pit-muted mt-0.5">${srv.desc}</p>
                             ${badgeHtml}
                         </td>
@@ -1906,7 +1908,13 @@ function renderPricingTable() {
             if (id) {
                 const idx = state.services.findIndex(s => s.id === id);
                 if (idx !== -1) {
-                    state.services[idx] = { ...state.services[idx], name, category, price, sobConsulta, desc, duration, badge, active };
+                    let nextBadge = state.services[idx].nameBadge || '';
+                    if (name.toLowerCase().includes('revisão geral') || name.toLowerCase().includes('revisao geral')) {
+                        nextBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-pit-bg shadow-[0_0_14px_rgba(245,158,11,0.75)] ring-1 ring-amber-200/80 mr-2 align-middle shrink-0"><i class="fa-solid fa-crown text-[10px]"></i>PREMIUM</span>`;
+                    } else if (name.toLowerCase().includes('troca de óleo + filtro') || name.toLowerCase().includes('troca de oleo + filtro')) {
+                        nextBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-emerald-300 via-pit-emerald to-teal-400 text-pit-bg shadow-[0_0_14px_rgba(16,185,129,0.75)] ring-1 ring-emerald-200/80 mr-2 align-middle shrink-0"><i class="fa-solid fa-sparkles text-[10px]"></i>ESSENCIAL</span>`;
+                    }
+                    state.services[idx] = { ...state.services[idx], name, nameBadge: nextBadge, category, price, sobConsulta, desc, duration, badge, active };
                 }
                 showToast('Serviço atualizado!');
             } else {
